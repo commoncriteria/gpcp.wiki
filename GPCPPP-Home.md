@@ -1,0 +1,417 @@
+Welcome to the gpcp wiki!
+# Use Cases
+
+### End-User Devices
+
+Thin/Zero Clients (physical)
+
+Laptops, tablets
+
+High-Assurance
+
+Desktops
+
+High-Assurance
+
+Mobile Device
+
+Normal
+
+High-Assurance Mobile Device
+
+Server-Class Hardware
+
+Data Center-based
+
+Field-based (Edge servers)
+
+Staffed
+
+Unmanned
+
+IoT Hosting
+
+IoT
+
+Infrastructure
+
+Network Device
+
+#
+
+# Threats
+
+## Physical Protection
+
+**T.PHYSICAL (some use cases)**
+
+An attacker with physical access might be able to compromise TOE integrity, subvert TOE protections, or access tenant data through hardware attacks such as probing, physical manipulation, fault-injection, side-channel analysis, environmental stress, or activating disabled features or pre-delivery services. (This threat is not included in all use cases).
+
+**O.** **PHYSICAL\_INTEGRITY (some use cases)**
+
+Protect the physical platform and interfaces from access by physical means such as probing, physical manipulation, fault-injection, side-channel analysis, environmental stress, or activating disabled features or pre-delivery services. This includes specification of:
+
+- Requirements for tamper detection
+- Requirements for disabling or protection of external debug interfaces
+- Requirements for updateability
+- Requirements for environmental shielding
+
+**O.ATTACK\_DETECTION\_AND\_RESPONSE (some use cases)**
+
+Detected attempts to compromise the physical or logical integrity of the TOE must be indicated to a user or reported to an enterprise security authority. This includes specification of:
+
+- Requirements for responses to particular detected events. (resilience, secure state, etc.)
+- Requirements for basic auditing capabilities and protection of audit records.
+- Requirements for secure transmission of audit records (if applicable)
+
+**T.SIDE\_CHANNEL\_LEAKAGE**
+
+An attacker running in a tenant context might be able to leverage physical effects caused by the operation of the TOE to derive sensitive information about other tenants or the TOE. (e.g., row-hammer, processor predictive execution flaws).
+
+**O.MITIGATE\_FUNDAMENTAL\_FLAWS.**
+
+The TOE must have a capability for mitigating or fixing fundamental flaws through update or some other technical or operational means. This includes specifications of:
+
+- Requirements for updateabililty of TOE firmware.
+
+**T.PERSISTENCE**
+
+An attacker might be able to establish a permanent presence on the TOE in firmware. This could result in permanent compromise of tenant information, as well as TOE updates and functionality. This threat does not encompass attacker presence in tenant software, as tenant software is not part of the TOE.
+
+**O.PROTECTED\_FIRMWARE**
+
+TOE firmware can be modified only through a non-bypassable trusted update process. This ensures the integrity of firmware both during the update process and while at rest. This includes specification of:
+
+- Requirements for invocation of the trusted update process
+- Requirements for non-bypassability of the update process
+- Requirements for detection and reporting of attempts to modify TOE firmware outside of the trusted update process.
+
+**T.UPDATE\_COMPROMISE**
+
+An attacker might attempt to supply a compromised firmware update to the TOE firmware update process. Such updates can undermine the security functionality of the device if they are unauthorized, unauthenticated, or are improperly validated using non-secure or weak cryptography.
+
+**O.UPDATE\_INTEGRITY**
+
+Updates to TOE firmware must be authorized, authenticated, and properly validated prior to installation. This includes specification of:
+
+- Requirements for protection of updates
+- Requirements for authentication of update packages
+- Requirements for management of updates
+- Requirements for detection and reporting of update events, whether authorized or not.
+
+**O.STRONG\_CRYPTOGRAPHY**
+
+Cryptography must meet the standards required for protection of National Security Systems data (in accordance with CNSSP 15, &quot;Use of Public Standards for Secure Information Sharing&quot;). This includes specification of:
+
+- Requirements for use and configuration of cryptographic operations.
+- Requirements for key generation.
+- Requirements for random bit generation support.
+
+**T.SECURITY\_FUNCTIONALITY\_FAILURE**
+
+An attacker could leverage failed or compromised security functionality to access, change, or modify tenant data, TOE data, or other security functionality of the device.
+
+**O.SECURITY\_FUNCTIONALITY\_INTEGRITY**
+
+The TOE should be able not be able to operate with failed or degraded security functionality in such a way as might compromise the security or integrity of the TOE or of TOE data (or tenant data)?.
+
+- Requirements for detection of degraded or failed security functionality.
+- Requirements for protection of platform credentials against compromise (secret keys, passwords, etc.)
+- Requirements for secure destruction of platform credentials (if applicable)
+- Requirements for quality of credentials (password lengths and the like)
+
+**T.TENANT-BASED\_ATTACK**
+
+An attacker running software as a tenant can attempt to access or modify TOE firmware or functionality. Note that direct tenant attacks against other tenants are not encompassed by this threat as they out of scope.
+
+**O.TENANT\_SECURITY**
+
+The TOE should provide capabilities and security services to tenant software to help tenants help themselves. This includes specification of:
+
+- Requirements for providing cryptographic support to tenants (random bit generation, crypto support instructions).
+- Requirements for support for separation of tenant workloads (multi-user use case?)
+- Requirements for supporting secure storage of tenant credentials (??).
+- Requirements for supporting secure boot of a tenant operating system.
+
+**T.NETWORK-BASED\_ATTACK**
+
+An attacker from off the TOE can attempt to compromise the TOE through a network interface connected to an active TOE component, such as a management subsystem.
+
+**O.TRUSTED\_CHANNELS**
+
+Certain types of network communications with the TOE must be protected with guaranteed confidentiality, integrity, and authenticity. Such traffic includes communications with remote administrators, audit servers, update servers, and credential managers. This objective includes specification of:
+
+- Requirements for the use of secure network protocols
+- Requirements for the use of public key certificates
+- Requirements for the authentication of endpoints
+
+**T.UNAUTHORIZED\_RECONFIGURATION**
+
+An attacker might be able to modify the configuration of the TOE and alter its functionality. This might include, activating dormant subsystems, disabling hardware assists, or altering boot-time behaviors.
+
+O.CONFIGURATION\_INTEGRITY
+
+The TOE should detect or prevent unauthorized users from being able to modify the system configuration. This includes:
+
+- Requirements for authentication of Administrators before application of configuration modifications.
+- Requirements for detection and reporting of attempts to modify the TOE configuration.
+
+**T.UNAUTHORIZED\_PLATFORM\_ADMINISTRATOR**
+
+An attacker might be able to attain platform administrator status by defeating or bypassing authentication measures.
+
+**O.AUTHORIZED\_ADMINISTRATOR**
+
+The TOE must ensure that Administrative actions can be taken only by authorized Administrators. This includes specification of:
+
+- Requirements specifying actions allowable for the Administrator role
+- Requirements for processes for authenticating Administrators
+- Requirements for protection of Administrator credentials
+- Requirements for setup and operation of a secure channel for remote administration
+- Requirements for management of administrator sessions.
+
+# Assumptions
+
+**A.PHYSICAL\_PROTECTION** (some use cases)
+
+The TOE is assumed to be physically protected in its operational environment and thus is not subject to physical attacks that could compromise its security or its ability to support the security of tenant workloads.
+
+**A.ROT\_INTEGRITY**
+
+The TOE includes one or more Roots of Trust composed of TOE firmware, hardware, and pre-installed credentials. Roots of Trust are assumed to be free of malicious capabilities as their integrity cannot be verified.
+
+**A.TRUSTED\_ADMINISTRATOR (is this for all use cases?)**
+
+TOE Security Administrator are assumed to be trusted and to act in the best interest of security for the organization. The TOE is not expected to be capable of defending against a malicious Administrator that actively works to bypass or compromise the security of the platform.
+
+**A.MFR\_ROT**
+
+The root signing credential of the manufacturer is assumed to be secure and has not been compromised.
+
+**A.TRUSTED\_DEVELOPMENT\_AND\_BUILD\_PROCESSES**
+
+The TOE cannot protect itself during its own development and build processes. Therefore it is assumed that the developers and participants in the build process are not hostile. (Are we assuming that the processes are free of error? I think not.)
+
+**A.SUPPLY\_CHAIN\_SECURITY**
+
+The hardware components that comprise the TOE are assumed to be non-hostile and not compromised at the time of TOE construction. Likewise, the TOE is assumed to retain its integrity throughout transportation until delivery to its operational site.
+
+**A.CORRECT\_INITIAL\_CONFIGURATION**
+
+It is assumed that the initial setup and configuration of the TOE at its operational site is correct and in accordance with organizational security policy and operational use case.
+
+**A.UNTRUSTED\_TENANT\_SOFTWARE**
+
+Tenant software is assumed to be hostile.
+
+**A.TRUSTED\_USERS**
+
+Physically present non-administrative users of the TOE are assumed to be trusted as far as they are assumed to not be actively trying to subvert the system. (Not for all use cases).
+
+**A.REGULAR\_UPDATES**
+
+It is assumed that the manufacturer provides updates to TOE firmware in a timely manner in response to known vulnerabilities, and that Administrators apply these updates when they are received.
+
+## Security Objectives for the Operational Environment
+
+**OE.PHYSICAL (not all use cases)**
+
+Physical security commensurate with the value of the TOE and the data it contains is provided by the environment.
+
+OE.TRUSTED\_ADMIN
+
+OE.UPDATES
+
+# Security Functional Requirements &amp; Notes
+
+FPT\_ROT\_EXT.1.1 The TSF shall provide a Root of Trust for Storage, a Root of Trust for Authorization, and [selection: Root of Trust for Measurement, Root of Trust for Reporting, no others].
+
+Boot firmware
+
+Option ROMs, peripheral device firmware,
+
+The TOE shall include a Root of Trust consisting of a [selection:
+
+Baseboard Management Controller that meets the requirements in some module or other,
+
+Physically unchangeable/Immutable (physically) code or memory,
+
+An immutable credential,
+
+Something involving a combination of the above]
+
+The integrity of the TOE must be anchored in a Root of Trust consisting of
+
+firmware stored in immutable memory,
+
+(protected) secret credentials stored and transferred such that confidentiality is ensured,
+
+a TOE component with a trust anchor of the same grade or better,
+
+a combination of the above
+
+All code except that of the RoT must be integrity-checked by the RoT or by other code that has been previously integrity-checked before it is executed.
+
+Then 147 talks about the process for ensuring integrity. That is really for updates but this would be the same.
+
+Eventually we will need to worry about hardware integrity. But I think maybe this can wait, and we can do all this other stuff independent of it.
+
+Notes and thoughts from 147:
+
+Do we need a Root of Trust for Platform Integrity?
+
+This can be an immutable block of code, or
+
+an immutable key on the platform (hard-coded or burned in), or
+
+a secret credential back at the factory, or
+
+another Root of Trust for Platform Integrity in a Management Subsystem, or
+
+a combination of the above.
+
+How do you verify these things?
+
+There are many ways:
+
+- A TPM can be a part of this as a RoT for Storage or something. Nice for holding keys that are released only if measurements match.
+- Storing the hash of the next block in the previous block.
+-
+
+Then initialize and test hardware.
+
+Load and execute additional firmware modules—either in the system memory/storage or on hardware devices.
+
+Execute the boot loader or whatever hands control over to the OS/tenant/workload.
+
+Also, system management stuff like SMI handlers, ACPI, thermal management.
+
+All code executed from system startup to handoff to workload/OS/tenant should be either a RoTPI or verified by a RoTPI, or verified by code that was verified by a RoTPI. (Should this be all code or all privileged code?)
+
+Need a series of requirements to cover update of elements of the trust chain.
+
+From the BIOS PP:
+
+FPT\_BUM\_EXT.1.1 The TSF shall provide an authenticated BIOS update mechanism as described in FPT\_BUA\_EXT.1, and [selection, choose one of: a secure local update mechanism described in FPT\_SLU\_EXT.1, no other mechanism,] to update the BIOS system.
+
+FPT\_BUA\_EXT.1.1 The TSF shall authenticate the source of the BIOS update using the digital signature algorithm specified in FCS\_COP.1(1) using the key store that contains [selection: the public key, hash value of the public key]. FPT\_BUA\_EXT.1.2 The TSF shall only allow installation of updates if the digital signature has been successfully verified as specified in FCS\_COP.1(1).
+
+FPT\_PBR\_EXT.1.1 The TSF shall only allow modification of the BIOS by the update mechanisms described in FPT\_BUM\_EXT.1.
+
+Other issues:
+
+Authentication, authorization
+
+Rollback protections
+
+Automatic recovery? Manual recovery?
+
+Threats to the boot firmware/platform:
+
+- Supply chain
+- User-installation of malicious update
+- Compromise of system to install malicious software by malicious tenant software
+- Network-based compromise
+- Rollback to a vulnerable version of firmware
+
+Need a process for verifying the authenticity and integrity of platform firmware, and
+
+A mechanism for ensuring that platform firmware cannot be modified outside of the secure update process.
+
+The RTU and the BIOS (excluding configuration data used by the BIOS that is stored in nonvolatile memory) shall be protected from unintended or malicious modification using a mechanism that cannot be overridden outside of an authenticated BIOS update.
+
+The protection mechanism shall be protected from unauthorized modification.
+
+The authenticated BIOS update mechanism shall be protected from unintended or malicious modification by a mechanism that is at least as strong as that protecting the RTU and the system BIOS.
+
+The protection mechanism shall protect relevant regions of the system flash memory containing the system BIOS prior to executing firmware or software that can be modified without using an authenticated update mechanism or a secure local update mechanism.
+
+Protections should be enforced by hardware mechanisms that are not alterable except by an authorized mechanism.
+
+# SFRs from other places:
+
+## Mobile Device Fundamentals 3.1
+
+[FCS\_STG\_EXT.1.1](about:blank#FCS_STG_EXT.1.1): The [TSF](about:blank#abbr_TSF) shall provide [**selection** : _mutable hardware_, _software-based_] secure key storage for asymmetric private keys and [**selection** : _symmetric keys_, _persistent secrets_, _no other keys_].
+
+[FCS\_STG\_EXT.1.3](about:blank#FCS_STG_EXT.1.3): The [TSF](about:blank#abbr_TSF) shall be capable of destroying keys/secrets in the secure key storage upon request of [**selection** : _the user_, _the administrator_].
+
+[FDP\_STG\_EXT.1.1](about:blank#FDP_STG_EXT.1.1): The [TSF](about:blank#abbr_TSF) shall provide protected storage for the Trust Anchor Database.
+
+FPT\_AEX\_EXT.4.2: The TSF shall enforce isolation of address space between applications.
+
+[FPT\_JTA\_EXT.1.1](about:blank#FPT_JTA_EXT.1.1): The [TSF](about:blank#abbr_TSF) shall [**selection** : _disable access through hardware_, _control access by a signing key_] to JTAG.
+
+[FPT\_TST\_EXT.1.1](about:blank#FPT_TST_EXT.1.1): The [TSF](about:blank#abbr_TSF) shall run a suite of self-tests during initial start-up (on power on) to demonstrate the correct operation of all cryptographic functionality.
+
+FPT\_TST\_EXT.2(1): The [TSF](about:blank#abbr_TSF) shall verify the integrity of the bootchain up through the Application Processor OS kernel stored in mutable media prior to its execution through the use of [**selection** : _a digital signature using an immutable hardware asymmetric key_, _an immutable hardware hash of an asymmetric key_, _an immutable hardware hash_, _a digital signature using a hardware-protected asymmetric key_].
+
+FPT\_TUD\_EXT.2.1: The [TSF](about:blank#abbr_TSF) shall verify software updates to the Application Processor system software and [**selection** : _[ __**assignment**__ : __other processor system software] _, _no other processor system software_] using a digital signature verified by the manufacturer trusted key prior to installing those updates.
+
+FPT\_TUD\_EXT.2.2: The [TSF](about:blank#abbr_TSF) shall [**selection** : _never update_, _update only by verified software_] the [TSF](about:blank#abbr_TSF) boot integrity [**selection** : _key_, _hash_].
+
+FPT\_TUD\_EXT.2.3: The [TSF](about:blank#abbr_TSF) shall verify that the digital signature verification key used for [TSF](about:blank#abbr_TSF) updates [**selection** : _is validated to a public key in the Trust Anchor Database_, _matches an immutable hardware public key_].
+
+FPT\_TST\_EXT.3 (sel-based): The [TSF](about:blank#abbr_TSF) shall not execute code if the code signing certificate is deemed invalid.
+
+FPT\_TUD\_EXT.3 (sel-based): The [TSF](about:blank#abbr_TSF) shall not install code if the code signing certificate is deemed invalid.
+
+FPT\_BBD\_EXT.1 (obj): The [TSF](about:blank#abbr_TSF) shall prevent code executing on any baseband processor (BP) from accessing application processor (AP) resources except when mediated by the AP.
+
+FPT\_TST\_EXT.2(2) (obj): The [TSF](about:blank#abbr_TSF) shall verify the integrity of [**selection** : _all executable code stored in mutable media_, _[ __**assignment**__ : __list of other executable code] _], stored in mutable media prior to its execution through the use of [**selection** : _a digital signature using an immutable hardware asymmetric key_, _an immutable hardware hash of an asymmetric key_, _an immutable hardware hash_, _a digital signature using a hardware-protected asymmetric key_, _hardware-protected hash_].
+
+FPT\_TUD\_EXT.4.2 (obj): The [TSF](about:blank#abbr_TSF) shall verify that software updates to the [TSF](about:blank#abbr_TSF) are a current or later version than the current version of the [TSF](about:blank#abbr_TSF).
+
+## Network Device cPP:
+
+FPT\_TUD\_EXT.1.1: The TSF shall provide Security Administrators the ability to query the currently executing version of the TOE firmware/software and [selection: the most recently installed version of the TOE firmware/software; no other TOE firmware/software version].
+
+FPT\_TUD\_EXT.1.2: The TSF shall provide Security Administrators the ability to manually initiate updates to TOE firmware/software and [selection: support automatic checking for updates, support automatic updates, no other update mechanism]. FPT\_TUD\_EXT.1.2
+
+FPT\_TUD\_EXT.1.3: The TSF shall provide means to authenticate firmware/software updates to the TOE using a [selection: X.509 certificate, digital signature, published hash] prior to installing those updates.
+
+FPT\_TUD\_EXT.2.1 The TSF shall check the validity of the code signing certificate before installing each update.
+
+FPT\_TUD\_EXT.2.2 If revocation information is not available for a certificate in the trust chain that is not a trusted certificate designated as a trust anchor, the TSF shall [selection: not install the update, allow the Administrator to choose whether to accept the certificate in these cases].
+
+FPT\_TUD\_EXT.2.3 If the certificate is deemed invalid because the certificate has expired, the TSF shall [selection: allow the Administrator to choose whether to install the update in these cases, not accept the certificate].
+
+FPT\_TUD\_EXT.2.4 If the certificate is deemed invalid for reasons other than expiration or revocation information being unavailable, the TSF shall not install the update.
+
+## Dedicated Security Component cPP:
+
+FDP\_MFW\_EXT.1.1 The TSF shall be maintained as [selection: immutable, mutable] firmware.
+
+FPT\_MOD\_EXT.1.1 The TSF shall provide no access to debug modes.
+
+FPT\_PHP.3.1 The TSF shall resist [data extraction via fault injection, extreme temperatures, abnormal voltage] to the [TSF storage elements that contain [selection: SDEs, SDOs, firmware]] by responding automatically such that the SFRs are always enforced.
+
+FPT\_PRO\_EXT.1.2 The TSF shall maintain Root of Trust data as [selection: immutable, mutable if and only if its mutability is controlled by a unique identifiable owner].
+
+FPT\_ROT\_EXT.1.1 The TSF shall provide a Root of Trust for Storage, a Root of Trust for Authorization, and [selection: Root of Trust for Measurement, Root of Trust for Reporting, no others].
+
+FPT\_ROT\_EXT.2.1 The TSF shall prevent unauthorized access to SDOs associated with the Root of Trust for Storage.
+
+FPT\_TST.1.1 The TSF shall run a suite of self tests during power-on start-up, [selection: periodically during normal operation, at the request of the authorized user, at no other condition, at the conditions [assignment: conditions under which self test should occur]] to demonstrate the correct operation of [the TSF].
+
+FPT\_TST.1.2 The TSF shall provide authorized users with the capability to verify the integrity of [TSF data].
+
+FPT\_TST.1.3 The TSF shall provide authorized users with the capability to verify the integrity of the [TSF].
+
+FCS\_ENT\_EXT.1.1 The TSF shall provide an interface to make entropy that meets FCS\_RBG\_EXT.1 available to external IT entities.
+
+FPT\_ROT\_EXT.3.1 The TSF shall be able to attest to a state as represented by platform characteristics with a Root of Trust for Reporting mechanism that uses for its identity [selection: a cryptographically verifiable identity in FPT\_PRO\_EXT.1, an alias key bound to the cryptographically verifiable identity in FPT\_PRO\_EXT.1] and using a signature algorithm as specified in FCS\_COP.1/SigGen.
+
+FDP\_FRS\_EXT.2.1 Upon initiation of a factory reset, the TSF shall destroy [all non-persistent SDOs] and restore the following pre-installed SDOs to their factory settings: [assignment: preinstalled SDOs to be restored during a factory reset].
+
+FDP\_MFW\_EXT.2.1 The TSF shall have the ability to verify the integrity of the firmware.
+
+FDP\_MFW\_EXT.2.2 The TSF shall provide a capability to generate evidence of the integrity of the firmware.
+
+FDP\_MFW\_EXT.3.1 The TSF shall have the ability to verify the authenticity of the firmware.
+
+FDP\_MFW\_EXT.3.2 The TSF shall provide a capability to generate evidence of the authenticity of the firmware.
+
+FPT\_FLS.1.1/FW The TSF shall preserve a secure state when the following types of firmware failures occur: [authenticity violation, integrity violation, rollback violation].
+
+FPT\_RPL.1.2/Rollback The TSF shall prevent the execution of the loaded firmware and perform [selection, choose one of: [assignment: other actions], no other actions] when replay is detected.
