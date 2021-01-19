@@ -232,10 +232,16 @@ Option ROMs, peripheral device firmware,
 
 FPT\_ROT\_EXT.1.1 The TSF shall include a Root of Trust anchored in a [selection:
 
-* Physically immutable code or memory,
-* An immutable credential,
-* Baseboard Management Controller that is itself rooted in a trust anchor,
+* immutable code or memory,
+* immutable credential(s),
+* baseboard management controller that is itself rooted in a trust anchor,
 * a combination of the above]
+
+App Note:
+explain immutable
+local or remote credential
+
+
 
 FPT\_ROT\_EXT.1.1 The integrity of the TOE must be anchored in a Root of Trust consisting of [selection:
 
