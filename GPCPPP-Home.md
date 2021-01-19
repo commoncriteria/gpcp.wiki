@@ -241,7 +241,15 @@ App Note:
 explain immutable
 local or remote credential
 
+FPT_BUM_EXT.1.1 The TSF shall provide an authenticated firmware update mechanism as described in FPT_BUA_EXT.1, and 
+[selection: a secure local update mechanism described in FPT_SLU_EXT.1, no other mechanism] to update the platform firmware.
 
+FPT_BUA_EXT.1.1 The TSF shall authenticate the source of the BIOS update using the digital signature algorithm specified in FCS_COP.1(1) using the key store that contains [selection: the public key, hash value of the public key]. FPT_BUA_EXT.1.2 The TSF shall only allow installation of updates if the digital signature has been successfully verified as specified in FCS_COP.1(1).
+
+FPT_PBR_EXT.1.1 The TSF shall only allow modification of the BIOS by the update mechanisms described in FPT_BUM_EXT.1.
+
+FPT_SLU_EXT.1: debug credential, physical presence
+Selection should require credentials so we can require it in the high-assurance use case.
 
 FPT\_ROT\_EXT.1.1 The integrity of the TOE must be anchored in a Root of Trust consisting of [selection:
 
