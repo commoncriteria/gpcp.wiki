@@ -230,25 +230,19 @@ Boot firmware
 
 Option ROMs, peripheral device firmware,
 
-The TOE shall include a Root of Trust consisting of a [selection:
+FPT\_ROT\_EXT.1.1 The TSF shall include a Root of Trust anchored in a [selection:
 
-Baseboard Management Controller that meets the requirements in some module or other,
+* Physically immutable code or memory,
+* An immutable credential,
+* Baseboard Management Controller that is itself rooted in a trust anchor,
+* a combination of the above]
 
-Physically unchangeable/Immutable (physically) code or memory,
+FPT\_ROT\_EXT.1.1 The integrity of the TOE must be anchored in a Root of Trust consisting of [selection:
 
-An immutable credential,
-
-Something involving a combination of the above]
-
-The integrity of the TOE must be anchored in a Root of Trust consisting of
-
-firmware stored in immutable memory,
-
-(protected) secret credentials stored and transferred such that confidentiality is ensured,
-
-a TOE component with a trust anchor of the same grade or better,
-
-a combination of the above
+* firmware stored in immutable memory,
+* (protected) secret credentials stored and transferred such that confidentiality is ensured,
+* a TOE component with a trust anchor of the same grade or better,
+* a combination of the above]
 
 All code except that of the RoT must be integrity-checked by the RoT or by other code that has been previously integrity-checked before it is executed.
 
