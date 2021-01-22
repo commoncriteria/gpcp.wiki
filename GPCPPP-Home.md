@@ -1,4 +1,136 @@
 Welcome to the gpcp wiki!
+
+FPT_ROT_EXT.1.1 The integrity of platform firmware shall be anchored in [selection:
+
+* code or data written to immutable memory or storage,
+* immutable credentials,
+* a separate management controller that is itself anchored in a mechanism that meets this requirement,
+* a combination of the above]
+
+App Note:
+"Immutable" is not used in 800-147 or 147B. It is used in 800-155, but is not defined. "Mutable" is also used there. Immutable means that the storage or memory cannot be modified without physical access to the part(?).
+
+"Anchored" means that the integrity of the firmware is ensured by the selected mechanism(s). Integrity of all firmware can be traced back to such an anchor through cryptographic processes.
+
+An immutable credential cannot be changed. Is physically protected from being changed.
+
+It looks like the mechanisms for acceptible launch are documented in 800-155, Appendix E. (Management controller are expressly not included).
+
+Acceptable:
+- A. All platform firmware is stored in immutable storage. It cannot be modified and no updates are possible. 
+
+- B. The initial platform firmware that executes is immutable, and it ensures the integrity of subsequent blocks of code through a mechanism defined in another requiremeent (e.g. known-value hash, cryptographic mechanism). And every block of firmware code and data is integrity checked before it runs or is used. All mutable memory and storage used for platform firmware must be modifiable only through a nonbypassable authenticated update mechanism.
+
+- C. Initial platform firmware is integrity checked by a separate management controller before it is executed. From there we go to scenario B.
+
+- D. All platform firmware is integrity checked by a separate management controller before it is executed.
+
+- E. Initial platform firmware is not immutable, but is modifiable only by through the nonbypassable authenticated update mechanism. Then we go to scenario B.
+
+
+
+FPT_FUM_EXT.1.1 The TSF shall provide an firmware update mechanism as described in FPT_FUA_EXT.1, and 
+[selection: a secure local firmware update mechanism described in FPT_SLU_EXT.1, no other mechanism] to update platform firmware.
+
+FPT_FUA_EXT.1.1 The TSF shall authenticate the source of any formware update using the digital signature algorithm specified in FCS_COP.1(1) using the key store that contains [selection: the public key, hash value of the public key]. 
+
+FPT_FUA_EXT.1.2 The TSF shall allow installation of updates only if the digital signature has been successfully verified as specified in FCS_COP.1(1).
+
+FPT_PBR_EXT.1.1 The TSF shall allow modification of platform firmware only through the update mechanisms described in FPT_FUM_EXT.1.
+
+FPT_SLU_EXT.1: debug credential, physical presence
+Selection should require credentials so we can require it in the high-assurance use case.
+
+
+
+FPT\_ROT\_EXT.1.1 The integrity of the TOE must be anchored in a Root of Trust consisting of [selection:
+
+* firmware stored in immutable memory,
+* (protected) secret credentials stored and transferred such that confidentiality is ensured,
+* a TOE component with a trust anchor of the same grade or better,
+* a combination of the above]
+
+All code except that of the RoT must be integrity-checked by the RoT or by other code that has been previously integrity-checked before it is executed.
+
+Then 147 talks about the process for ensuring integrity. That is really for updates but this would be the same.
+
+Eventually we will need to worry about hardware integrity. But I think maybe this can wait, and we can do all this other stuff independent of it.
+
+Notes and thoughts from 147:
+
+Do we need a Root of Trust for Platform Integrity?
+
+This can be an immutable block of code, or
+
+an immutable key on the platform (hard-coded or burned in), or
+
+a secret credential back at the factory, or
+
+another Root of Trust for Platform Integrity in a Management Subsystem, or
+
+a combination of the above.
+
+How do you verify these things?
+
+There are many ways:
+
+- A TPM can be a part of this as a RoT for Storage or something. Nice for holding keys that are released only if measurements match.
+- Storing the hash of the next block in the previous block.
+-
+
+Then initialize and test hardware.
+
+Load and execute additional firmware modules—either in the system memory/storage or on hardware devices.
+
+Execute the boot loader or whatever hands control over to the OS/tenant/workload.
+
+Also, system management stuff like SMI handlers, ACPI, thermal management.
+
+All code executed from system startup to handoff to workload/OS/tenant should be either a RoTPI or verified by a RoTPI, or verified by code that was verified by a RoTPI. (Should this be all code or all privileged code?)
+
+Need a series of requirements to cover update of elements of the trust chain.
+
+From the BIOS PP:
+
+FPT\_BUM\_EXT.1.1 The TSF shall provide an authenticated BIOS update mechanism as described in FPT\_BUA\_EXT.1, and [selection, choose one of: a secure local update mechanism described in FPT\_SLU\_EXT.1, no other mechanism,] to update the BIOS system.
+
+FPT\_BUA\_EXT.1.1 The TSF shall authenticate the source of the BIOS update using the digital signature algorithm specified in FCS\_COP.1(1) using the key store that contains [selection: the public key, hash value of the public key]. FPT\_BUA\_EXT.1.2 The TSF shall only allow installation of updates if the digital signature has been successfully verified as specified in FCS\_COP.1(1).
+
+FPT\_PBR\_EXT.1.1 The TSF shall only allow modification of the BIOS by the update mechanisms described in FPT\_BUM\_EXT.1.
+
+Other issues:
+
+Authentication, authorization
+
+Rollback protections
+
+Automatic recovery? Manual recovery?
+
+Threats to the boot firmware/platform:
+
+- Supply chain
+- User-installation of malicious update
+- Compromise of system to install malicious software by malicious tenant software
+- Network-based compromise
+- Rollback to a vulnerable version of firmware
+
+Need a process for verifying the authenticity and integrity of platform firmware, and
+
+A mechanism for ensuring that platform firmware cannot be modified outside of the secure update process.
+
+The RTU and the BIOS (excluding configuration data used by the BIOS that is stored in nonvolatile memory) shall be protected from unintended or malicious modification using a mechanism that cannot be overridden outside of an authenticated BIOS update.
+
+The protection mechanism shall be protected from unauthorized modification.
+
+The authenticated BIOS update mechanism shall be protected from unintended or malicious modification by a mechanism that is at least as strong as that protecting the RTU and the system BIOS.
+
+The protection mechanism shall protect relevant regions of the system flash memory containing the system BIOS prior to executing firmware or software that can be modified without using an authenticated update mechanism or a secure local update mechanism.
+
+Protections should be enforced by hardware mechanisms that are not alterable except by an authorized mechanism.
+
+
+
+
 # Use Cases
 
 ### End-User Devices
@@ -224,117 +356,6 @@ OE.UPDATES
 
 # Security Functional Requirements &amp; Notes
 
-FPT\_ROT\_EXT.1.1 The TSF shall provide a Root of Trust for Storage, a Root of Trust for Authorization, and [selection: Root of Trust for Measurement, Root of Trust for Reporting, no others].
-
-Boot firmware
-
-Option ROMs, peripheral device firmware,
-
-FPT\_ROT\_EXT.1.1 The TSF shall include a Root of Trust anchored in a [selection:
-
-* immutable code or memory,
-* immutable credential(s),
-* baseboard management controller that is itself rooted in a trust anchor,
-* a combination of the above]
-
-App Note:
-explain immutable
-local or remote credential
-
-FPT_BUM_EXT.1.1 The TSF shall provide an authenticated firmware update mechanism as described in FPT_BUA_EXT.1, and 
-[selection: a secure local update mechanism described in FPT_SLU_EXT.1, no other mechanism] to update the platform firmware.
-
-FPT_BUA_EXT.1.1 The TSF shall authenticate the source of the BIOS update using the digital signature algorithm specified in FCS_COP.1(1) using the key store that contains [selection: the public key, hash value of the public key]. FPT_BUA_EXT.1.2 The TSF shall only allow installation of updates if the digital signature has been successfully verified as specified in FCS_COP.1(1).
-
-FPT_PBR_EXT.1.1 The TSF shall only allow modification of the BIOS by the update mechanisms described in FPT_BUM_EXT.1.
-
-FPT_SLU_EXT.1: debug credential, physical presence
-Selection should require credentials so we can require it in the high-assurance use case.
-
-FPT\_ROT\_EXT.1.1 The integrity of the TOE must be anchored in a Root of Trust consisting of [selection:
-
-* firmware stored in immutable memory,
-* (protected) secret credentials stored and transferred such that confidentiality is ensured,
-* a TOE component with a trust anchor of the same grade or better,
-* a combination of the above]
-
-All code except that of the RoT must be integrity-checked by the RoT or by other code that has been previously integrity-checked before it is executed.
-
-Then 147 talks about the process for ensuring integrity. That is really for updates but this would be the same.
-
-Eventually we will need to worry about hardware integrity. But I think maybe this can wait, and we can do all this other stuff independent of it.
-
-Notes and thoughts from 147:
-
-Do we need a Root of Trust for Platform Integrity?
-
-This can be an immutable block of code, or
-
-an immutable key on the platform (hard-coded or burned in), or
-
-a secret credential back at the factory, or
-
-another Root of Trust for Platform Integrity in a Management Subsystem, or
-
-a combination of the above.
-
-How do you verify these things?
-
-There are many ways:
-
-- A TPM can be a part of this as a RoT for Storage or something. Nice for holding keys that are released only if measurements match.
-- Storing the hash of the next block in the previous block.
--
-
-Then initialize and test hardware.
-
-Load and execute additional firmware modules—either in the system memory/storage or on hardware devices.
-
-Execute the boot loader or whatever hands control over to the OS/tenant/workload.
-
-Also, system management stuff like SMI handlers, ACPI, thermal management.
-
-All code executed from system startup to handoff to workload/OS/tenant should be either a RoTPI or verified by a RoTPI, or verified by code that was verified by a RoTPI. (Should this be all code or all privileged code?)
-
-Need a series of requirements to cover update of elements of the trust chain.
-
-From the BIOS PP:
-
-FPT\_BUM\_EXT.1.1 The TSF shall provide an authenticated BIOS update mechanism as described in FPT\_BUA\_EXT.1, and [selection, choose one of: a secure local update mechanism described in FPT\_SLU\_EXT.1, no other mechanism,] to update the BIOS system.
-
-FPT\_BUA\_EXT.1.1 The TSF shall authenticate the source of the BIOS update using the digital signature algorithm specified in FCS\_COP.1(1) using the key store that contains [selection: the public key, hash value of the public key]. FPT\_BUA\_EXT.1.2 The TSF shall only allow installation of updates if the digital signature has been successfully verified as specified in FCS\_COP.1(1).
-
-FPT\_PBR\_EXT.1.1 The TSF shall only allow modification of the BIOS by the update mechanisms described in FPT\_BUM\_EXT.1.
-
-Other issues:
-
-Authentication, authorization
-
-Rollback protections
-
-Automatic recovery? Manual recovery?
-
-Threats to the boot firmware/platform:
-
-- Supply chain
-- User-installation of malicious update
-- Compromise of system to install malicious software by malicious tenant software
-- Network-based compromise
-- Rollback to a vulnerable version of firmware
-
-Need a process for verifying the authenticity and integrity of platform firmware, and
-
-A mechanism for ensuring that platform firmware cannot be modified outside of the secure update process.
-
-The RTU and the BIOS (excluding configuration data used by the BIOS that is stored in nonvolatile memory) shall be protected from unintended or malicious modification using a mechanism that cannot be overridden outside of an authenticated BIOS update.
-
-The protection mechanism shall be protected from unauthorized modification.
-
-The authenticated BIOS update mechanism shall be protected from unintended or malicious modification by a mechanism that is at least as strong as that protecting the RTU and the system BIOS.
-
-The protection mechanism shall protect relevant regions of the system flash memory containing the system BIOS prior to executing firmware or software that can be modified without using an authenticated update mechanism or a secure local update mechanism.
-
-Protections should be enforced by hardware mechanisms that are not alterable except by an authorized mechanism.
 
 # SFRs from other places:
 
