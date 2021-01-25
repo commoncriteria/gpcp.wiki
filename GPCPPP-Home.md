@@ -1,18 +1,24 @@
 Welcome to the gpcp wiki!
 
-FPT_ROT_EXT.1.1 The integrity of platform firmware shall be anchored in [selection:
+FPT_ROT_EXT.1.1 The integrity of platform firmware shall be rooted in [selection:
 
 * code or data written to immutable memory or storage,
-* immutable credentials,
-* a separate management controller that is itself anchored in a mechanism that meets this requirement,
+* credentials held in immutable storage or protected off-platform,
+* a separate management controller that is itself rooted in a mechanism that meets this requirement,
 * a combination of the above]
 
 App Note:
+By "rooted in" we mean that firmware integrity can be traced back to one or more of these roots. The first code
+that runs when the platform is started, and all subsequent platform firmware must be integrity-checked using a 
+mechanism specified in FXX_XXX_EXT.1 based in one of these roots. 
+
+For example, firmware written to immutable storage cannot be modified, so it's integrity is ensured. The integrity of the 
+immutable storage can be extended to firmware that is not written to immutable storage through cryptographic functions implemented in immutable code and using immutable credentials. 
+
+If a platform does not have immutable storage, firmware integrity can be ensured through cryptographic means implemented in 
+code that has had its integrity ensured by an update mechanism and platform protections as defined in FXX_XXX_EXT.1. (basically 800-147 mechanisms).  
+
 "Immutable" is not used in 800-147 or 147B. It is used in 800-155, but is not defined. "Mutable" is also used there. Immutable means that the storage or memory cannot be modified without physical access to the part(?).
-
-"Anchored" means that the integrity of the firmware is ensured by the selected mechanism(s). Integrity of all firmware can be traced back to such an anchor through cryptographic processes.
-
-An immutable credential cannot be changed. Is physically protected from being changed.
 
 It looks like the mechanisms for acceptible launch are documented in 800-155, Appendix E. (Management controller are expressly not included).
 
@@ -28,13 +34,12 @@ Acceptable:
 - E. Initial platform firmware is not immutable, but is modifiable only by through the nonbypassable authenticated update mechanism. Then we go to scenario B.
 
 
-
 FPT_FUM_EXT.1.1 The TSF shall provide an firmware update mechanism as described in FPT_FUA_EXT.1, and 
 [selection: a secure local firmware update mechanism described in FPT_SLU_EXT.1, no other mechanism] to update platform firmware.
 
-FPT_FUA_EXT.1.1 The TSF shall authenticate the source of any formware update using the digital signature algorithm specified in FCS_COP.1(1) using the key store that contains [selection: the public key, hash value of the public key]. 
+FPT_FUA_EXT.1.1 The TSF shall authenticate the source of any firmware update using the digital signature algorithm specified in FCS_COP.1/SIG using the key store that contains [selection: the public key, hash value of the public key]. 
 
-FPT_FUA_EXT.1.2 The TSF shall allow installation of updates only if the digital signature has been successfully verified as specified in FCS_COP.1(1).
+FPT_FUA_EXT.1.2 The TSF shall allow installation of updates only if the digital signature has been successfully verified as specified in FCS_COP.1/SIG.
 
 FPT_PBR_EXT.1.1 The TSF shall allow modification of platform firmware only through the update mechanisms described in FPT_FUM_EXT.1.
 
@@ -43,18 +48,6 @@ Selection should require credentials so we can require it in the high-assurance 
 
 
 
-FPT\_ROT\_EXT.1.1 The integrity of the TOE must be anchored in a Root of Trust consisting of [selection:
-
-* firmware stored in immutable memory,
-* (protected) secret credentials stored and transferred such that confidentiality is ensured,
-* a TOE component with a trust anchor of the same grade or better,
-* a combination of the above]
-
-All code except that of the RoT must be integrity-checked by the RoT or by other code that has been previously integrity-checked before it is executed.
-
-Then 147 talks about the process for ensuring integrity. That is really for updates but this would be the same.
-
-Eventually we will need to worry about hardware integrity. But I think maybe this can wait, and we can do all this other stuff independent of it.
 
 Notes and thoughts from 147:
 
@@ -76,7 +69,6 @@ There are many ways:
 
 - A TPM can be a part of this as a RoT for Storage or something. Nice for holding keys that are released only if measurements match.
 - Storing the hash of the next block in the previous block.
--
 
 Then initialize and test hardware.
 
@@ -90,13 +82,6 @@ All code executed from system startup to handoff to workload/OS/tenant should be
 
 Need a series of requirements to cover update of elements of the trust chain.
 
-From the BIOS PP:
-
-FPT\_BUM\_EXT.1.1 The TSF shall provide an authenticated BIOS update mechanism as described in FPT\_BUA\_EXT.1, and [selection, choose one of: a secure local update mechanism described in FPT\_SLU\_EXT.1, no other mechanism,] to update the BIOS system.
-
-FPT\_BUA\_EXT.1.1 The TSF shall authenticate the source of the BIOS update using the digital signature algorithm specified in FCS\_COP.1(1) using the key store that contains [selection: the public key, hash value of the public key]. FPT\_BUA\_EXT.1.2 The TSF shall only allow installation of updates if the digital signature has been successfully verified as specified in FCS\_COP.1(1).
-
-FPT\_PBR\_EXT.1.1 The TSF shall only allow modification of the BIOS by the update mechanisms described in FPT\_BUM\_EXT.1.
 
 Other issues:
 
