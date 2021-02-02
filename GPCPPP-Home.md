@@ -12,10 +12,12 @@ FPT_ROT_EXT.1.1 The integrity of platform firmware shall be rooted in [selection
 * code or data written to immutable memory or storage,
 * credentials held in immutable storage or protected off-platform,
 * a separate management controller that is itself rooted in a mechanism that meets this requirement,
+* integrity measurements held securely in an on-platform dedicated security controller,
+* integrity measurements help securely by an off-platform third-party,
 * a combination of the above]
 
 App Note:
-The integrity of the first platform firmware that executes must be established by one of the selections in FPT_ROT_EXT.1.1. 
+The integrity of the first platform firmware that executes must be established by one or more of the selections in FPT_ROT_EXT.1.1. 
 The integrity of subsequently executed platform firmware must be traceable back to this root or to some other root. This 
 SFR should be iterated for additional roots (for example, a management controller or firmware executed from an add-in card).
 
@@ -28,6 +30,10 @@ immutable storage and using immutable credentials.
 
 If a platform does not have immutable storage, firmware integrity can be established through cryptographic means implemented in 
 code that has had its integrity ensured by a NIST SP800-147/B-conformant update mechanism and platform protections as defined in FXX_XXX_EXT.1.  
+
+Alternately, integrity can be established through secure storage of known-good measurements in an on-platform dedicated security component, such as a 
+Trusted Platform Module (TPM), or through a trusted measurement certification process involving an off-platform third-party, such as those
+defined in NIST SP 800-155..
 
 ---
 
