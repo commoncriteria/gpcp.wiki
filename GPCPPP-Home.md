@@ -12,7 +12,7 @@ FPT_ROT_EXT.1.1 The integrity of platform firmware shall be rooted in [selection
 * code or data written to immutable memory or storage,
 * credentials held in immutable storage or protected off-platform,
 * a separate management controller that is itself rooted in a mechanism that meets this requirement,
-* integrity measurements held securely in an on-platform dedicated security controller,
+* integrity measurements held securely in an on-platform dedicated security component,
 * integrity measurements help securely by an off-platform third-party,
 * a combination of the above]
 
