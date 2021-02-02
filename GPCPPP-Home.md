@@ -1,4 +1,9 @@
-Welcome to the gpcp wiki!
+GPCPPP:
+ * Establishing Initial integrity
+ * Extending Integrity to Other Components
+ * Ensuring Integrity of Updates
+ * Hardware Integrity
+ * 3rd-Party Components
 
 FPT_ROT_EXT.1.1 The integrity of platform firmware shall be rooted in [selection:
 
@@ -8,19 +13,23 @@ FPT_ROT_EXT.1.1 The integrity of platform firmware shall be rooted in [selection
 * a combination of the above]
 
 App Note:
-By "rooted in" we mean that firmware integrity can be traced back to one or more of these roots. The first code
-that runs when the platform is started, and all subsequent platform firmware must be integrity-checked using a 
-mechanism specified in FXX_XXX_EXT.1 based in one of these roots. 
+The integrity of the first platform firmware that executes must be established by one of the selections in FPT_ROT_EXT.1.1. 
+The integrity of subsequently executed platform firmware must be traceable back to this root or to some other root. This 
+SFR should be iterated for additional roots (for example, a management controller or firmware executed from an add-in card).
 
-For example, firmware written to immutable storage cannot be modified, so it's integrity is ensured. The integrity of the 
-immutable storage can be extended to firmware that is not written to immutable storage through cryptographic functions implemented in immutable code and using immutable credentials. 
+The integrity of subsequently executed platform firmware must be integrity-checked using a 
+mechanism specified in FXX_XXX_EXT.1. 
 
-If a platform does not have immutable storage, firmware integrity can be ensured through cryptographic means implemented in 
-code that has had its integrity ensured by an update mechanism and platform protections as defined in FXX_XXX_EXT.1. (basically 800-147 mechanisms).  
+For example, firmware written to immutable storage cannot be modified, so its integrity is ensured. The integrity of the 
+immutable storage can be extended to firmware that is not written to immutable storage through cryptographic functions implemented in the 
+immutable storage and using immutable credentials. 
 
-"Immutable" is not used in 800-147 or 147B. It is used in 800-155, but is not defined. "Mutable" is also used there. Immutable means that the storage or memory cannot be modified without physical access to the part(?).
+If a platform does not have immutable storage, firmware integrity can be established through cryptographic means implemented in 
+code that has had its integrity ensured by a NIST SP800-147/B-conformant update mechanism and platform protections as defined in FXX_XXX_EXT.1.  
 
-It looks like the mechanisms for acceptible launch are documented in 800-155, Appendix E. (Management controller are expressly not included).
+---
+
+Mechanisms for acceptible launch are documented in 800-155, Appendix E. (Management controller are expressly not included).
 
 Acceptable:
 - A. All platform firmware is stored in immutable storage. It cannot be modified and no updates are possible. 
@@ -49,21 +58,6 @@ Selection should require credentials so we can require it in the high-assurance 
 
 
 
-Notes and thoughts from 147:
-
-Do we need a Root of Trust for Platform Integrity?
-
-This can be an immutable block of code, or
-
-an immutable key on the platform (hard-coded or burned in), or
-
-a secret credential back at the factory, or
-
-another Root of Trust for Platform Integrity in a Management Subsystem, or
-
-a combination of the above.
-
-How do you verify these things?
 
 There are many ways:
 
