@@ -5,6 +5,8 @@ GPCPPP:
  * Hardware Integrity
  * 3rd-Party Components
 
+---
+
 FPT_ROT_EXT.1.1 The integrity of platform firmware shall be rooted in [selection:
 
 * code or data written to immutable memory or storage,
