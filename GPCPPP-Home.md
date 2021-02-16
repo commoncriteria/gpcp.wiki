@@ -1,3 +1,103 @@
+
+4.3.1 Detection of Corrupted Code
+Execution of unauthorized or corrupted firmware on a device could damage the device, inject
+malware in the system, or otherwise impact the security functions and capacities of a device or
+encompassing system. The following guidelines describe mechanisms to verify the integrity of
+firmware during the boot process using the Root of Trust for Detection (RTD), specified in
+Section 4.1.3. While cryptographic integrity checks, either by the device itself or a host device,
+are preferred, some hardware device (e.g., FPGAs or CPLDs) may use other mechanisms to
+detect corruption in their code and programmable logic.
+For these detection mechanisms to be effective, the design of the device needs to ensure that the
+RTD remains trustworthy in the event of a successful attack on the firmware itself.
+1) A successful attack which corrupts the active critical data or the firmware image, or
+subverts their protection mechanisms, shall not in and of itself result in a successful
+attack on the RTD or the information necessary to detect corruption of the firmware
+image.
+2) One or more of the following techniques shall be used by the RTD or CTD to validate
+firmware code:
+a) Integrity verification, using an approved digital signature algorithm or cryptographic
+hash, of device firmware code prior to execution of code outside the RTD.
+NIST SP 800-193 PLATFORM FIRMWARE RESILIENCY GUIDELINES
+26
+This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-193
+Note: Integrity verification could also be performed at runtime. These mechanisms
+may or may not be anchored in the RTD.
+b) Symbiont devices may rely on a host device to perform detection. If the symbiont
+device boots independently from the host device, integrity verification of the
+symbiont’s device firmware shall be performed prior to execution of code outside the
+host CTD. In such cases, the following additional requirements apply:
+i) The symbiont’s firmware shall be protected according to the requirements in
+Section 4.2.1.
+ii) The host device should be capable of immediately triggering a recovery of the
+symbiont’s firmware, followed by a restart of the device, in cases where
+corruption is detected.
+c) Certain hardware devices (e.g., FPGAs, CPLDs) may have field-upgradable logic
+rather than firmware code, often referred to as configuration bitstream. If these
+devices do not have the ability to support cryptographic verification or the ability to
+measure and report in conformance with a) or b), they shall use hardware-based
+mechanisms to detect device load failures.
+d) Other techniques (e.g., watchdog timers) may be used in combination with
+cryptographic integrity checks to detect other problems with the initialization process
+of platform devices.
+3) If corruption is detected, the RTD or CTD should be capable of starting a recovery
+process to restore the device firmware code back to an authentic version.
+4) The detection mechanism should be capable of creating notifications of corruption.
+5) The detection mechanism should be capable of logging events when corruption is
+detected.
+6) The detection mechanisms may be capable of using policies set by the Platform
+Administrator which define the actions taken by the RTD/CTD in the above guidelines.
+
+Secure Local Update: (from BIOS PP)
+"by an authorized user" is not tested, nor does it seem to actually be required. 
+Makes sense for a data center.
+
+FPT_SLU_EXT.1 Extended: Secure Local Update
+FPT_SLU_EXT.1.1 The TSF shall provide a secure local update mechanism [assignment:
+description of update mechanism(s)] that requires physical access to the
+TOE, by an authorized user, before permitting the system BIOS to be
+updated.
+FPT_SLU_EXT.1.2 The secure local update mechanism shall be used only to [selection:
+replace the manufacturer's original BIOS image, recover from a corruption
+of a system BIOS that cannot be fixed using the authenticated update
+mechanism described in FPT_BUA_EXT.1].
+Application Note:
+110 This requirement identifies BIOS implementations that include a secure local update mechanism that
+updates the system BIOS without using the authenticated update mechanism. The secure local update
+mechanism shall ensure the authenticity and integrity of the BIOS update image by requiring a physical
+presence to the TOE. Examples of secure local updates mechanism include requiring entry of an
+administrator password or unlocking of a physical lock (e.g., a motherboard jumper) before permitting
+the BIOS to be updated. The use of the local update mechanism is limited by the selection in
+FPT_SLU_EXT.1.2.
+111 The administrator guidance would include instructions for the administrator to use the local update
+mechanism interface. The ST author would add the FMT_SMF.1 SFR to include a management function
+to provide the administrator the ability to initiate the local update mechanism, as appropriate. 
+
+
+
+4.3.2 Detection of Corrupted Critical Data
+This section describes mechanisms to detect invalid or corrupted critical data in platform
+devices. As noted above, invalid critical data could render a device inoperable or disable certain
+critical security functionality. Verifying critical data is challenging, because data is often
+intended to be user-configurable. The guidelines in this section recommend either directly
+verifying critical data contents or implementing other mechanisms to look for symptoms of data
+corruption.
+1) The RTD or CTD shall perform integrity checks on the critical data prior to use. Integrity
+checks may take the form, for example, of validating the data against known valid values
+or verifying the hash of the data storage.
+2) Either as an alternative to integrity checks (for devices that cannot support such a
+capability) or in addition to those checks, the RTD or CTD may use watchdog timers to
+detect potential corruption of critical data.
+NIST SP 800-193 PLATFORM FIRMWARE RESILIENCY GUIDELINES
+27
+This publication is available free of charge from: https://doi.org/10.6028/NIST.SP.800-193
+3) If corruption of critical data is detected, the RTD or CTD shall be capable of starting a
+recovery process to restore the device’s critical data.
+4) The detection mechanism should be capable of logging events when corruption is
+detected.
+5) The RTD or CTD should be capable of creating notifications of corruption.
+6) The RTD or CTD may be capable of forwarding notifications of corruption.
+
+
 GPCPPP:
  * Establishing Initial integrity
  * Extending Integrity to Other Components
