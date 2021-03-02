@@ -1,11 +1,9 @@
 
-The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.1.1 fails: [selection:
+The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.1.1 fails:
 
-Reboot the platform and try again,
-Stop all execution and shut down,
-Restore the Integrity Root to a known-good state through a Recovery process as specified in FPT_RVR_EXT.1,
-Log an audit event and notify an administrator,
-Do nothing and continue booting the system
+Halt and alert or notifying and [selection:  
+   Stop all execution and shut down,
+   Restore the Integrity Root to a known-good state through a Recovery process as specified in FPT_RVR_EXT.1,
 ]
 
 Application Note: The ability to generate audit events would generally be limited to server platforms with management controllers.
