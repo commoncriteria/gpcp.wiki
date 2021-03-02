@@ -1,4 +1,16 @@
 
+The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.1.1 fails: [selection:
+
+Reboot the platform and try again,
+Stop all execution and shut down,
+Restore the Integrity Root to a known-good state through a Recovery process as specified in FPT_RVR_EXT.1,
+Log an audit event and notify an administrator,
+Do nothing and continue booting the system
+]
+
+Application Note: The ability to generate audit events would generally be limited to server platforms with management controllers.
+
+
 4.3.1 Detection of Corrupted Code
 Execution of unauthorized or corrupted firmware on a device could damage the device, inject
 malware in the system, or otherwise impact the security functions and capacities of a device or
