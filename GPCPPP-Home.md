@@ -101,7 +101,7 @@ The evaluator shall examine the operational guidance to ensure that it describes
 
 Is there a reasonable way to test this?
 
-## FPT_PPF_EXT.1
+## FPT_PPF_EXT.1 Platform Integrity Maintenance
 
 ### FPT_PPF_EXT.1.1
 
@@ -127,7 +127,7 @@ The evaluator shall check the operational guidance to ensure that there are inst
 
 * Test 2: If the TOE implements an update mechanism, using the information contained in the TSS and in other evidences (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the TSF components (e.g., key store, cryptographic algorithms). The test succeeds if the attempts to overwrite platform firmware fail. QQQQ: I don't like that these tests are so open-ended. Is there a way to tighten them up?
 
-## FPT_TUD_EXT.1 Trusted Update
+## FPT_TUD_EXT.1 Trusted Update of Platform Firmware
 
 ### FPT_TUD_EXT.1.1
 
