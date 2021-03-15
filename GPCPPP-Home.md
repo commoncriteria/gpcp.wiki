@@ -101,7 +101,7 @@ The evaluator shall examine the operational guidance to ensure that it describes
 
 Is there a reasonable way to test this?
 
-## FPT_PPF_EXT.1 Platform Integrity Maintenance
+## FPT_PPF_EXT.1 Protection of Platform Firmware and Critical Data
 
 ### FPT_PPF_EXT.1.1
 
