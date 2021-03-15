@@ -83,7 +83,7 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 
 **Application Note:** Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
 
-**Evaluation Activities **
+**Evaluation Activities**
 
 **TSS**
 
@@ -107,7 +107,7 @@ The TSF shall allow modification of platform firmware only through the update me
 Configuration data used by platform firmware that is stored in nonvolatile memory is not included in these protections.
 Software portions of TSF and data critical for ensuring the integrity of the TSF are included in these protections. Specifically, this includes the key store and the signature verification algorithm used by the update mechanisms.
 
-**Evaluation Activities **
+**Evaluation Activities**
 
 **TSS**
 
@@ -135,7 +135,7 @@ The TSF shall [selection:
 
 **Application Note:** The secure platform firmware update mechanism is used for verifying the authenticity and integrity of platform firmware updates. If platform firmware is immutable (not updateable by any means) then the ST author must select "make no provision for platform firmware update." If platform firmware is modifiable only through a local update requiring physical presence at the platform, then the ST author must select "implement a secure local update process..." and include FPT_TUD_EXT.3 in the ST. If the platform implements an update mechanism that does not require physical presence at the platform, then the ST author selects "implement a secure platform update mechanism..." and include FPT_TUD_EXT.2 in the ST.
 
-**Evaluation Activities **
+**Evaluation Activities**
 
 **TSS**
 
