@@ -72,13 +72,18 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 * Notify an administrator/user (generate an indication of the problem?), and
 
 [selection:
+
 * Stop all execution and shut down,
 * Initiate a Recovery process as specified in FPT_RVR_EXT.1
+
 ]
+
 [selection:
+
 * automatically,
 * in accordance with administrator-configurable policy,
 * by express determination of an administrator/user
+
 ].
 
 **Application Note:** Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
