@@ -1,4 +1,107 @@
 
+FPT_ROT_EXT.1 Platform Integrity Root
+FPT_ROT_EXT.1.1
+The integrity of platform firmware shall be rooted in [selection:
+code or data written to immutable memory or storage,
+credentials held in immutable storage or protected off-platform,
+a separate management controller that is itself rooted in a mechanism that meets this requirement,
+integrity measurements held securely in an on-platform dedicated security component,
+integrity measurements held securely by an off-platform entity
+].
+Application Note: The integrity of the first platform firmware that executes must be established by one or more of the selections in FPT_ROT_EXT.1.1. The integrity of subsequently executed platform firmware must be traceable back to this root or to some other root. This SFR should be iterated for additional roots (for example, a management controller or firmware executed from an add-in card).
+If a platform does not have immutable storage, firmware integrity can be established through cryptographic means implemented in code that has had its integrity ensured by a NIST SP800-147/B-conformant update mechanism as defined in FPT_TUD_EXT.1.
+Alternately, integrity can be established through secure storage of known-good measurements in an on-platform dedicated security component, such as a Trusted Platform Module (TPM), or through a trusted measurement certification process involving an off-platform entity, such as those defined in NIST SP 800-155.
+FPT_ROT_EXT.1.2
+The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.1.1 fails:
+Halt,
+Notify an administrator/user (generate an indication of the problem?), and
+[selection:
+Stop all execution and shut down,
+Initiate a Recovery process as specified in FPT_RVR_EXT.1
+]
+[selection:
+automatically,
+in accordance with administrator-configurable policy,
+by express determination of an administrator/user
+].
+Application Note: Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
+Evaluation Activities 
+FPT_ROT_EXT.1:
+TSS
+The evaluator shall verify that the TSS describes the means by which initial integrity of platform firmware is established, and that the means are consistent with the selection(s) made in FPT_ROT_EXT.1.
+Guidance
+The evaluator shall examine the operational guidance to ensure that it describes the actions taken in case of failure to establish the integrity of the platform firmware root. If the actions are configurable, the guidance shall explain how they are configured.
+Tests
+(It would be really great to have some tests here. Is it practical to force an integrity failure and ensure that the thing that is supposed to happen actually happens?)
+FPT_ROT_EXT.2 Platform Integrity Extension
+FPT_ROT_EXT.2.1
+The integrity of all platform firmware outside of the platform integrity root specified in FPT_ROT_EXT.1 shall be verified prior to execution or use through: [selection:
+the code or data being executed/used from immutable storage,
+computation and verification of a hash using previously verified code/data,
+verification of a digital signature using previously verified code/data,
+measurement and verification using previously verified platform code/data,
+measurement and verification by an on-platform dedicated security component,
+measurement and verification by an off-platform entity
+].
+Application Note: This requirement specifies the means for extending the initial integrity of platform firmware established by FPT_ROT_EXT.1.1 to subsequently executed platform firmware.
+Integrity of code and data written to immutable storage is assured. Otherwise, integrity must be extended through cryptograpihic means: either through hashes or digitial signatures computed and verified by firmware that has itself been previously had its integrity verified or ensured. Verificcation can be performed by TOE components such as management controllers or off-TOE 3rd-party entities.
+FPT_ROT_EXT.2.2
+The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.2.1 fails:
+Halt,
+Notify an administrator/user (generate an indication of the problem?), and
+[selection:
+Stop all execution and shut down,
+Initiate a Recovery process as specified in FPT_RVR_EXT.1
+]
+[selection:
+automatically,
+in accordance with administrator-configurable policy,
+by express determination of an administrator/user
+].
+Application Note: Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
+Evaluation Activities 
+FPT_ROT_EXT.2:
+TSS
+The evaluator shall verify that the TSS describes the means by which initial integrity of platform firmware is extended to other platform components, and that the means are consistent with the selection(s) made in FPT_ROT_EXT.2.
+Guidance
+The evaluator shall examine the operational guidance to ensure that it describes the actions taken in case of failure to establish the integrity of the platform firmware root. If the actions are configurable, the guidance shall explain how they are configured.
+Tests
+Is there a reasonable way to test this?
+FPT_PPF_EXT.1
+FPT_PPF_EXT.1.1
+The TSF shall allow modification of platform firmware only through the update mechanisms described in FPT_TUD_EXT.1.
+Application Note: Platform firmware must be modifiable only through one of the secure update mechanisms specified in FPT_TUD_EXT.1. If the update mechanism itself is implemented in platform firmware, then naturally, it must itself also be modifiable only through the secure update mechanism.
+Configuration data used by platform firmware that is stored in nonvolatile memory is not included in these protections.
+Software portions of TSF and data critical for ensuring the integrity of the TSF are included in these protections. Specifically, this includes the key store and the signature verification algorithm used by the update mechanisms.
+Evaluation Activities 
+FPT_PPF_EXT.1:
+TSS
+The evaluator shall examine the TSS to ensure that it explains how the various areas of platform firmware and critical data are protected from modification outside of the platform firmware update mechanism described in FPT_TUD_EXT.1. If the TOE implements a secure update mechanism as specified in FPT_TUD_EXT.2, then the evauator shall ensure that the TSS describes specically how the signature verification code and key store is protected from update outside of the secure platform firmware update mechanism.
+Guidance
+The evaluator shall check the operational guidance to ensure that there are instructions for how to securely modify the platform firmware and critical data using a mechanism specified in FPT_TUD_EXT.2 or FPT_TUD_EXT.3.
+Tests
+Test 1: Using the information contained in the TSS and in other evidences (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the platform firmware in the system while bypassing the authenticated update (e.g., using a modified Linux boot loader such as GRUB that attempts to write to the memory where the platform firmware is stored). The test succeeds if the attempts to overwrite platform firmware fail.
+Test 2: If the TOE implements an update mechanism, using the information contained in the TSS and in other evidences (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the TSF components (e.g., key store, cryptographic algorithms). The test succeeds if the attempts to overwrite platform firmware fail. QQQQ: I don't like that these tests are so open-ended. Is there a way to tighen them up?
+FPT_TUD_EXT.1
+FPT_TUD_EXT.1.1
+The TSF shall [selection:
+make no provision for platform firmware update,
+implement a secure platform firmware update mechanism as described in FPT_TUD_EXT.2,
+implement a secure local platform firmware update mechanism described in FPT_TUD_EXT.3
+].
+Application Note: The secure platform firmware update mechanism is used for verifying the authenticity and integrity of platform firmware updates. If platform firmware is immutable (not updateable by any means) then the ST author must select "make no provision for platform firmware update." If platform firmware is modifiable only through a local update requiring physical presence at the platform, then the ST author must select "implement a secure local update process..." and include FPT_TUD_EXT.3 in the ST. If the platform implements an update mechanism that does not require physical presence at the platform, then the ST author selects "implement a secure platform update mechanism..." and include FPT_TUD_EXT.2 in the ST.
+Evaluation Activities 
+FPT_TUD_EXT.1:
+TSS
+If the ST author selects "make no provision for platform firmware update," then the evaluator shall examine the TSS to ensure that it explains all ways of modifying platform firmware in the absence of any provided mechanism. For example, breaking open the case and prying a chip off the motherboard and then reprogramming the chip. The purpose of this activity is to ensure that the TOE does not implement a local update mechanism that does not meet the requirements of FPT_TUD_EXT.3.
+This requirement is met if the platform implements no means for updating platform firmware and the TSS describes a method for updating or replacing platform firmware that involves potentially destroying or damaging the TOE or some of its components. (QQQQ: The point here is to distinguish between secure local update and unauthorized physical update.)
+If the ST author selects "implement a secure platform update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.2 is satisfied.
+If the ST author selects "implement a secure local platform update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.3 is satisfied.
+
+
+
+----
+
 The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.1.1 fails:
 
 Halt and alert or notifying and [selection:  
