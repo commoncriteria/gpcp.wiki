@@ -35,8 +35,6 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 
 ***Evaluation Activities***
  
-### FPT_ROT_EXT.1:
-
 ***TSS***
 
 The evaluator shall verify that the TSS describes the means by which initial integrity of platform firmware is established, and that the means are consistent with the selection(s) made in FPT_ROT_EXT.1.
@@ -86,8 +84,6 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 **Application Note:** Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
 
 **Evaluation Activities **
-
-### FPT_ROT_EXT.2:
 
 **TSS**
 
