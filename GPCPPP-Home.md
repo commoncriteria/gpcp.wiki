@@ -1,8 +1,7 @@
 
-* FPT_ROT_EXT.1 Platform Integrity Root
-* FPT_ROT_EXT.1.1
+==FPT_ROT_EXT.1 Platform Integrity Root==
+===FPT_ROT_EXT.1.1===
 The integrity of platform firmware shall be rooted in [selection:
-
 * code or data written to immutable memory or storage,
 * credentials held in immutable storage or protected off-platform,
 * a separate management controller that is itself rooted in a mechanism that meets this requirement,
@@ -10,35 +9,44 @@ The integrity of platform firmware shall be rooted in [selection:
 * integrity measurements held securely by an off-platform entity
 ].
 
-Application Note: The integrity of the first platform firmware that executes must be established by one or more of the selections in FPT_ROT_EXT.1.1. The integrity of subsequently executed platform firmware must be traceable back to this root or to some other root. This SFR should be iterated for additional roots (for example, a management controller or firmware executed from an add-in card).
+'''Application Note:''' The integrity of the first platform firmware that executes must be established by one or more of the selections in FPT_ROT_EXT.1.1. The integrity of subsequently executed platform firmware must be traceable back to this root or to some other root. This SFR should be iterated for additional roots (for example, a management controller or firmware executed from an add-in card).
 
 If a platform does not have immutable storage, firmware integrity can be established through cryptographic means implemented in code that has had its integrity ensured by a NIST SP800-147/B-conformant update mechanism as defined in FPT_TUD_EXT.1.
 
 Alternately, integrity can be established through secure storage of known-good measurements in an on-platform dedicated security component, such as a Trusted Platform Module (TPM), or through a trusted measurement certification process involving an off-platform entity, such as those defined in NIST SP 800-155.
 
-* FPT_ROT_EXT.1.2
+===FPT_ROT_EXT.1.2===
 The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.1.1 fails:
--- Halt,
--- Notify an administrator/user (generate an indication of the problem?), and
--- [selection:
--- Stop all execution and shut down,
--- Initiate a Recovery process as specified in FPT_RVR_EXT.1
--- ]
--- [selection:
--- automatically,
--- in accordance with administrator-configurable policy,
--- by express determination of an administrator/user
+* Halt,
+* Notify an administrator/user (generate an indication of the problem?), and
+[selection:
+* Stop all execution and shut down,
+* Initiate a Recovery process as specified in FPT_RVR_EXT.1
+]
+[selection:
+* automatically,
+* in accordance with administrator-configurable policy,
+* by express determination of an administrator/user
 ].
 
-Application Note: Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
-Evaluation Activities 
-FPT_ROT_EXT.1:
-TSS
+'''Application Note:''' Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
+
+'''Evaluation Activities'''
+ 
+===FPT_ROT_EXT.1:===
+
+'''TSS'''
+
 The evaluator shall verify that the TSS describes the means by which initial integrity of platform firmware is established, and that the means are consistent with the selection(s) made in FPT_ROT_EXT.1.
-Guidance
+
+'''Guidance'''
+
 The evaluator shall examine the operational guidance to ensure that it describes the actions taken in case of failure to establish the integrity of the platform firmware root. If the actions are configurable, the guidance shall explain how they are configured.
-Tests
+
+'''Tests'''
+
 (It would be really great to have some tests here. Is it practical to force an integrity failure and ensure that the thing that is supposed to happen actually happens?)
+
 FPT_ROT_EXT.2 Platform Integrity Extension
 FPT_ROT_EXT.2.1
 The integrity of all platform firmware outside of the platform integrity root specified in FPT_ROT_EXT.1 shall be verified prior to execution or use through: [selection:
