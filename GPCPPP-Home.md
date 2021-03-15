@@ -1,6 +1,6 @@
 
-FPT_ROT_EXT.1 Platform Integrity Root
-FPT_ROT_EXT.1.1
+** FPT_ROT_EXT.1 Platform Integrity Root
+* FPT_ROT_EXT.1.1
 The integrity of platform firmware shall be rooted in [selection:
 code or data written to immutable memory or storage,
 credentials held in immutable storage or protected off-platform,
