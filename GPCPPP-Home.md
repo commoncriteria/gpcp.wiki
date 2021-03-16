@@ -4,56 +4,25 @@
 ### FPT_ROT_EXT.1.1
 
 The integrity of platform firmware shall be rooted in [selection:
+
 * code or data written to immutable memory or storage,
-* credentials held in immutable storage or protected off-platform,
+* credentials held in immutable storage on-platform or protected storage off-platform,
 * a separate management controller that is itself rooted in a mechanism that meets this requirement,
 * integrity measurements held securely in an on-platform dedicated security component,
 * integrity measurements held securely by an off-platform entity
+
 ].
 
-**Application Note:** The integrity of the first platform firmware that executes must be established by one or more of the selections in FPT_ROT_EXT.1.1. The integrity of subsequently executed platform firmware must be traceable back to this root or to some other root. This SFR should be iterated for additional roots (for example, a management controller or firmware executed from an add-in card).
+**Application Note:** Roots of Trust are components that constitute a set of unconditionally trusted functions. The above are acceptable roots of trust for platform firmware integrity.
 
-If a platform does not have immutable storage, firmware integrity can be established through cryptographic means implemented in code that has had its integrity ensured by a NIST SP800-147/B-conformant update mechanism as defined in FPT_TUD_EXT.1.
-
-Alternately, integrity can be established through secure storage of known-good measurements in an on-platform dedicated security component, such as a Trusted Platform Module (TPM), or through a trusted measurement certification process involving an off-platform entity, such as those defined in NIST SP 800-155.
-
-### FPT_ROT_EXT.1.2
-The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.1.1 fails:
-* Halt,
-* Notify an administrator/user, and
-
-[selection:
-
-* Stop all execution and shut down,
-* Initiate a Recovery process as specified in FPT_RVR_EXT.1
-]
-
-[selection:
-
-* automatically,
-* in accordance with administrator-configurable policy,
-* by express determination of an administrator/user
-].
-
-***Application Note:*** A root of trust is assumed to be good blah blah.
-
-Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
+The ST author must select the root of trust used to ensure the integrity of the first platform firmware that executes. The integrity of subsequently executed platform firmware must be traceable back to this root or to some other root as specified in FPT_ROT_EXT.2. This SFR should be iterated for additional TOE roots (for example, a management controller or firmware executed from an add-in card).
 
 ***Evaluation Activities***
  
 ***TSS***
 
-The evaluator shall verify that the TSS describes the means by which initial integrity of platform firmware is established, and that the means are consistent with the selection(s) made in FPT_ROT_EXT.1. 
+The evaluator shall verify that the TSS describes the Root of Trust on which initial integrity of platform firmware is anchored, consistent with the selection above. The description shall include means by which the Root of Trust is protected from modification.
 
-Describe the roots of trust and how they assumed to be trusted.
-
-***Guidance***
-
-The evaluator shall examine the operational guidance to ensure that it describes the actions taken in case of failure to establish the integrity of the platform firmware root. If the actions are configurable, the guidance shall explain how they are configured.
-
-***Tests***
-
-(It would be really great to have some tests here. Is it practical to force an integrity failure and ensure that the thing that is supposed to happen actually happens?)
 
 ## FPT_ROT_EXT.2 Platform Integrity Extension
 
@@ -68,35 +37,32 @@ The integrity of all mutable platform firmware outside of the platform integrity
 * measurement and verification by an off-platform entity
 ].
 
-**Application Note:** This requirement specifies the means for extending the initial integrity of platform firmware established by FPT_ROT_EXT.1.1 to subsequently executed platform firmware.
+**Application Note:** This requirement specifies the means for extending the initial integrity of platform firmware established by FPT_ROT_EXT.1.1 to subsequently executed platform firmware and data that is located in mutable storage. (Integrity of code and data
+written to immutable storage is assured).
 
-Integrity of code and data written to immutable storage is assured. Otherwise, integrity must be extended through cryptographic means: either through hashes or digital signatures computed and verified by firmware that has itself been previously had its integrity verified or ensured. Verification can be performed by TOE components such as management controllers or off-TOE 3rd-party entities.
+Otherwise, integrity must be extended through cryptographic means: either through hashes or digital signatures computed and verified by firmware that is trusted because it has previously had its integrity verified or is itself a Root of Trust. Verification can be performed
+by TOE components such as management controllers or off-TOE 3rd-party entities.
 
 ### FPT_ROT_EXT.2.2
 
 The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.2.1 fails:
 
 * Halt,
-* Notify an administrator/user, 
-
-and
-
-[selection:
-
-* Stop all execution and shut down,
-* Initiate a Recovery process as specified in FPT_RVR_EXT.1
-
-]
+* Notify an administrator/user, and
+[***selection:*** **Stop all execution and shut down**, **Initiate a Recovery process as specified in FPT_RVR_EXT.1**]
 
 [selection:
 
-* automatically,
-* in accordance with administrator-configurable policy,
-* by express determination of an administrator/user
+* **automatically**,
+* **in accordance with administrator-configurable policy**,
+* **by express determination of an administrator/user**
 
 ].
 
 **Application Note:** Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
+
+Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
+
 
 **Evaluation Activities**
 
@@ -134,7 +100,7 @@ The evaluator shall check the operational guidance to ensure that there are inst
 
 **Tests**
 
-* Test 1: Using the information contained in the TSS and in other evidences (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the platform firmware in the system while bypassing the authenticated update (e.g., using a modified Linux boot loader such as GRUB that attempts to write to the memory where the platform firmware is stored). The test succeeds if the attempts to overwrite platform firmware fail.
+* Test 1: Using the information contained in the TSS and in other evidence (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the platform firmware in the system while bypassing the authenticated update (e.g., using a modified Linux boot loader such as GRUB that attempts to write to the memory where the platform firmware is stored). The test succeeds if the attempts to overwrite platform firmware fail.
 
 * Test 2: If the TOE implements an update mechanism, using the information contained in the TSS and in other evidences (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the TSF components (e.g., key store, cryptographic algorithms). The test succeeds if the attempts to overwrite platform firmware fail. QQQQ: I don't like that these tests are so open-ended. Is there a way to tighten them up?
 
