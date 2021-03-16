@@ -5,10 +5,6 @@
 
 The integrity of platform firmware shall be rooted in [selection:
 * code or data written to immutable memory or storage,
-* credentials held in immutable storage or protected off-platform,
-* a separate management controller that is itself rooted in a mechanism that meets this requirement,
-* integrity measurements held securely in an on-platform dedicated security component,
-* integrity measurements held securely by an off-platform entity
 ].
 
 **Application Note:** The integrity of the first platform firmware that executes must be established by one or more of the selections in FPT_ROT_EXT.1.1. The integrity of subsequently executed platform firmware must be traceable back to this root or to some other root. This SFR should be iterated for additional roots (for example, a management controller or firmware executed from an add-in card).
@@ -35,13 +31,17 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 * by express determination of an administrator/user
 ].
 
-***Application Note:*** Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
+***Application Note:*** A root of trust is assumed to be good blah blah.
+
+Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
 
 ***Evaluation Activities***
  
 ***TSS***
 
-The evaluator shall verify that the TSS describes the means by which initial integrity of platform firmware is established, and that the means are consistent with the selection(s) made in FPT_ROT_EXT.1.
+The evaluator shall verify that the TSS describes the means by which initial integrity of platform firmware is established, and that the means are consistent with the selection(s) made in FPT_ROT_EXT.1. 
+
+Describe the roots of trust and how they assumed to be trusted.
 
 ***Guidance***
 
