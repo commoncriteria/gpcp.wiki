@@ -49,26 +49,23 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 
 * Halt,
 * Notify an administrator/user, and
-[***selection:*** **Stop all execution and shut down**, **Initiate a Recovery process as specified in FPT_RVR_EXT.1**]
+[**selection:** ***Stop all execution and shut down***, ***Initiate a Recovery process as specified in FPT_RVR_EXT.1***]
 
-[selection:
+[**selection:**
 
-* **automatically**,
-* **in accordance with administrator-configurable policy**,
-* **by express determination of an administrator/user**
+* ***automatically***,
+* ***in accordance with administrator-configurable policy***,
+* ***by express determination of an administrator/user***
 
 ].
 
 **Application Note:** Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
 
-Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
-
-
 **Evaluation Activities**
 
 **TSS**
 
-The evaluator shall verify that the TSS describes the means by which initial integrity of platform firmware is extended to other platform components, and that the means are consistent with the selection(s) made in FPT_ROT_EXT.2.
+The evaluator shall verify that the TSS describes the means by which initial integrity of platform firmware is extended to other platform components, and that the means are consistent with the selection(s) made in FPT_ROT_EXT.2. The TSF shall also describe how the TOE responds to failure of verification consistent with the selections in FPT_ROT_EXT.2.2.
 
 **Guidance**
 
@@ -76,7 +73,13 @@ The evaluator shall examine the operational guidance to ensure that it describes
 
 **Tests**
 
-Is there a reasonable way to test this?
+The evaluator shall modify the platform firmware in a way that should cause a failure of the integrity check. The test passes if the mechanism specified in FPT_ROT_EXT.2.2 is triggered on the first subsequent boot of the platform. 
+
+Depending on the protections implemented, the evaluator may need a specially crafted update module from the vendor to perform this test. 
+But note that this is not necessarily the same as a test of the update mechanism. The update mechanism can be tested either at boot time or at the time of the update. This verification check must be done during boot.
+
+If modification of platform firmware ***in situ*** or using the update mechanism is deemed to be not feasible within the time and 
+cost constraints of the evaluation, then with concurrence of the CC scheme, this test can be replaced by evidence of vendor testing.
 
 ## FPT_PPF_EXT.1 Protection of Platform Firmware and Critical Data
 
