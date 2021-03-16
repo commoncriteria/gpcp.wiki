@@ -58,9 +58,9 @@ The evaluator shall examine the operational guidance to ensure that it describes
 The integrity of all platform firmware outside of the platform integrity root specified in FPT_ROT_EXT.1 shall be verified prior to execution or use through: [selection:
 
 * the code or data being executed/used from immutable storage,
-* computation and verification of a hash using trusted code/data,
-* verification of a digital signature using trusted code/data,
-* measurement and verification using previously trusted code/data,
+* computation and verification of a hash by trusted code/data,
+* verification of a digital signature by trusted code/data,
+* measurement and verification by previously trusted code/data,
 * measurement and verification by an on-platform dedicated security component,
 * measurement and verification by an off-platform entity
 ].
