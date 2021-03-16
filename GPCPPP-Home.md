@@ -79,7 +79,7 @@ Depending on the protections implemented, the evaluator may need a specially cra
 But note that this is not necessarily the same as a test of the update mechanism. The update mechanism can be tested either at boot time or at the time of the update. This verification check must be done during boot.
 
 If modification of platform firmware ***in situ*** or using the update mechanism is deemed to be not feasible within the time and 
-cost constraints of the evaluation, then with concurrence of the CC scheme (and a really good argument in the AAR), this test can be replaced by evidence of vendor testing.
+cost constraints of the evaluation, then the evaluators shall make such an argument in the AAR, and with concurrence of the CC scheme, this test can be replaced by evidence of vendor testing.
 
 ## FPT_PPF_EXT.1 Protection of Platform Firmware and Critical Data
 
