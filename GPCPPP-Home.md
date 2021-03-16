@@ -21,11 +21,15 @@ Alternately, integrity can be established through secure storage of known-good m
 The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.1.1 fails:
 * Halt,
 * Notify an administrator/user (generate an indication of the problem?), and
+
 [selection:
+
 * Stop all execution and shut down,
 * Initiate a Recovery process as specified in FPT_RVR_EXT.1
 ]
+
 [selection:
+
 * automatically,
 * in accordance with administrator-configurable policy,
 * by express determination of an administrator/user
