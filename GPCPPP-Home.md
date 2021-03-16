@@ -76,9 +76,13 @@ Integrity of code and data written to immutable storage is assured. Otherwise, i
 ### FPT_ROT_EXT.2.2
 
 The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.2.1 fails:
-* Halt,
-* Notify an administrator/user (generate an indication of the problem?), and
 
+[selection:
+
+* Halt,
+* Notify an administrator/user, and
+
+]
 [selection:
 
 * Stop all execution and shut down,
