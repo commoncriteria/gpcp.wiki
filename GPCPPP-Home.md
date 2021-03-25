@@ -49,6 +49,9 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 
 * Halt,
 * Notify an administrator/user, and
+
+**Need to somehow indicate that this can be an audit event**
+
 [**selection:** ***Stop all execution and shut down***, ***Initiate a Recovery process as specified in FPT_RVR_EXT.1***]
 
 [**selection:**
