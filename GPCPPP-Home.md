@@ -132,6 +132,66 @@ If the ST author selects "implement a secure platform update mechanism..." then 
 If the ST author selects "implement a secure local platform update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.3 is satisfied.
 
 
+## FPT_TUD_EXT.2 Secure Platform Firmware Update Mechanism
+
+### FPT_TUD_EXT.2.1
+
+The TSF shall .
+
+**Application Note:** Blah
+
+**Evaluation Activities**
+
+**TSS**
+
+Blah
+
+**Guidance**
+
+**Tests**
+
+## FPT_TUD_EXT.3 Secure Local Platform Firmware Update Mechanism
+
+### FPT_TUD_EXT.3.1
+
+The TSF shall .
+
+**Application Note:** Blah
+
+**Evaluation Activities**
+
+**TSS**
+
+Blah
+
+**Guidance**
+
+**Tests**
+
+## FPT_RVR_EXT.1 Platform Firmware Recovery
+
+### FPT_RVR_EXT.1.1
+
+The TSF shall .
+
+**Application Note:** Blah
+
+**Evaluation Activities**
+
+**TSS**
+
+Blah
+
+**Guidance**
+
+**Tests**
+
+
+
+
+
+
+
 
 ----
 
