@@ -139,60 +139,202 @@ If the ST author selects "implement a secure local platform update mechanism..."
 
 ### FPT_TUD_EXT.2.1
 
-The TSF shall .
+The TSF shall authenticate all platform firmware updates using the digital
+signature algorithm specified in FCS_COP.1/Sig using the key store that
+contains [selection: the public key, hash value of the public key].
 
-**Application Note:** Blah
+### FPT_TUD_EXT.2.2
+
+The TSF shall permit installation of platform firmware updates only if the digital signature has been
+successfully verified as specified in FCS_COP.1/Sig.
+
+### FPT_TUD_EXT.2.3
+
+What to do in case of authentication failure.
+
+**Application Note:**
+
+The platform firmware update mechanism employs digital signatures to ensure the authenticity of the
+firmware update image. The TSF provides a RTU that contains a signature verification algorithm and a key
+store that includes the public key needed to verify the signature on the BIOS update image. The key
+store in the RTU shall include a public key used to verify the signature on a BIOS update image or a hash
+of the public key if a copy of the public key is provided with the BIOS update image. In the latter case,
+the update mechanism shall hash the public key provided with the BIOS update image, and ensure that
+it matches a hash which appears in the key store before using the provided public key to verify the
+signature on the BIOS update image. If the hash of the public key is selected, the ST author may iterate
+the FCS_COP.1/Sig requirement - to specify the hashing functions used.
+
+The intent of this requirement is to specify that the authenticated BIOS update mechanism shall ensure
+that the BIOS update image has been digitally signed; and that the digital signature can be verified by
+using a public key before updating the BIOS. The requirement also specifies that the authenticated BIOS
+update mechanism allows installation of only BIOS updates that digital signature has been successfully
+verified by the TSF.
 
 **Evaluation Activities**
 
 **TSS**
 
-Blah
+The evaluator shall consult the TSS of the ST in performing the assurance activities for this requirement.
+The evaluator focuses on ensuring that the description is comprehensive in how the RTU is implemented
+by the TSF (i.e. the RTU key storage includes the public key or the hash of the public key).
+
+The TSS should cover the initialization process and the activities that are performed to ensure that the
+digital signature of the BIOS/RTU update image is verified before updating the BIOS/RTU. In performing 
+their review, the evaluators shall determine that the TSS contains a description of the digital signature
+verification process. The evaluators also shall look in other evidence (AGD, ADV and ATE) for
+descriptions of what will happen if the digital signature of the BIOS/RTU image cannot be verified
+successfully by the TSF (i.e. the BIOS/RTU image has not been signed, or signature cannot be verified
+using the key saved in the RTU, etc.).
 
 **Guidance**
 
+Something about the update procedure. In case the Admin or use needs to do something.
+
 **Tests**
+
+The evaluators shall perform the following tests:
+
+* Test 1: The evaluator determines the current version of the BIOS present in the TOE (system).
+After the update tests described in the following tests, the evaluator performs this activity again
+to verify that the version correctly corresponds to that of the updated BIOS.
+
+* Test 2: The evaluator obtains or produces a legitimate update image of the BIOS using
+procedures described in the operational guidance and verifies that BIOS update is successfully
+loaded on the TOE. Perform a subset of other assurance activity tests to demonstrate that the
+update functions as expected.
+
+* Test 3: The evaluator obtains or produces an illegitimate BIOS update image(s) for each of the
+following cases:
+
+a) unsigned image,
+
+b) signed with an incorrect key,
+
+c) signed with the correct key, but a corrupted BIOS image,
+
+and attempts to install it on the TOE (system). The evaluator verifies that the TOE rejects all the
+attempted BIOS updates.
+
+If the TSF can be updated separately from the system BIOS, the ST author should include the
+requirement FPT_TUD_EXT.1 from Appendix C.
 
 ## FPT_TUD_EXT.3 Secure Local Platform Firmware Update Mechanism
 
 ### FPT_TUD_EXT.3.1
 
-The TSF shall .
+The TSF shall provide a secure local update mechanism [assignment:
+description of update mechanism(s)] that requires physical access to the
+TOE, by an authorized user, before permitting the system BIOS to be
+updated.
 
-**Application Note:** Blah
+### FPT_TUD_EXT.3.2
+
+The secure local update mechanism shall be used only to [selection:
+replace the manufacturer's original BIOS image, recover from a corruption
+of a system BIOS that cannot be fixed using the authenticated update
+mechanism described in FPT_BUA_EXT.1].
+
+**Application Note:**
+
+This requirement identifies BIOS implementations that include a secure local update mechanism that
+updates the system BIOS without using the authenticated update mechanism. The secure local update
+mechanism shall ensure the authenticity and integrity of the BIOS update image by requiring a physical
+presence to the TOE. Examples of secure local updates mechanism include requiring entry of an
+administrator password or unlocking of a physical lock (e.g., a motherboard jumper) before permitting
+the BIOS to be updated. The use of the local update mechanism is limited by the selection in
+FPT_SLU_EXT.1.2.
+
+The administrator guidance would include instructions for the administrator to use the local update
+mechanism interface. The ST author would add the FMT_SMF.1 SFR to include a management function
+to provide the administrator the ability to initiate the local update mechanism, as appropriate. 
 
 **Evaluation Activities**
 
 **TSS**
 
-Blah
+The evaluator shall check the TSS section to confirm that it clearly and thoroughly describes how the
+secure local update functionality is implemented. 
 
 **Guidance**
 
+The evaluator reviews the AGD guidance and shall 
+determine that the instructions for using the secure local update are clear and completely describe the
+actions required to complete a BIOS update including how to verify the update was successful. The
+evaluator tests the secure local update by following the instructions provided in the AGD guidance.
+
 **Tests**
+
+The evaluators shall perform the following test(s):
+
+* Test 1: The secure local update will be used only in two occasions: (1) load the first BIOS image,
+and/or (2) recover from a corruption of a system BIOS that cannot be fixed using the
+authenticated update mechanism. The evaluator may be able to create or obtain a BIOS image
+and use this mechanism after the authenticated update mechanism was not able to install a
+BIOS update.
 
 ## FPT_RVR_EXT.1 Platform Firmware Recovery
 
 ### FPT_RVR_EXT.1.1
 
-The TSF shall .
+If the BIOS fails to update or fails to successfully boot, the
+TSF shall enter provide a maintenance mode where the ability to return to
+a secure state is provided by using secure local update mechanism
+described in FPT_TUD_EXT.3.
 
-**Application Note:** Blah
+**Application Note:**
+
+Providing a recovery mechanism for BIOS updates is optional. However, if the TOE provides recovery
+mechanisms then this requirement would be included by the ST.
+
+The intent of this requirement is to enable the TSF to recover from a corrupted or malfunctioning
+system BIOS that can not be corrected using the authenticated BIOS update mechanism. The TSF will
+provide mechanisms to allow a user with physical presence during the boot process to replace the
+current system BIOS with a known good version and configuration. The administrator guidance would
+include instructions for the administrator to follow a recovery process. The ST author would include the
+FMT_SMF.1 to describe a security management function to provide the administrator the ability to
+manually recover the BIOS through this process.
+
+Note that this requirement has a dependency on FPT_TUD_EXT.3, Secure Local Update. 
 
 **Evaluation Activities**
 
 **TSS**
 
-Blah
+The evaluator shall examine the TSS section to confirm that it describes how the BIOS recovery
+mechanism works to ensure only the proper version of the BIOS is installed. 
 
 **Guidance**
 
+The evaluator reviews the
+AGD guidance and shall determine that the instructions for using the secure local update process will
+allow manual recovery. The interface description in the guidance document is checked to ensure it is
+consistent with the details of how the mechanism works (e.g., there are no options or parameters of an
+interface that provide a function or feature not captured in the TSS). The evaluator verifies the process
+by following the instructions provided in the AGD guidance.
+
 **Tests**
 
+The evaluators shall perform the following test(s):
+
+* Test 1: To test this requirement, the evaluator may stop the BIOS updating process by forcing
+shutdown of the PC system before the BIOS update is completed (for example by unplugging the
+PC), to trigger the recovery process.
+
+* Test 2: The evaluator will use the secure local update mechanisms to update the BIOS with the
+good known version of the BIOS.
 
 
+### Other possible SFRs
 
+## The TSF shall provide the ability to query the current version of the TSF
+software.
 
+## The TSF shall provide the ability to initiate updates to TSF software.
+
+## The TSF shall not allow update to an older version of the platform firmware except [selection:
+* using the secure local update mechanism
+* without express consent of the administrator/user
+* unless expressly permitted by administrator-specified policy
 
 
 
