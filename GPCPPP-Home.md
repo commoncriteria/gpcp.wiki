@@ -41,7 +41,7 @@ The integrity of all mutable platform firmware outside of the platform integrity
 written to immutable storage is assured).
 
 Otherwise, integrity must be extended through cryptographic means: either through hashes or digital signatures computed and verified by firmware that is trusted because it has previously had its integrity verified or is itself a Root of Trust. Verification can be performed
-by TOE components such as management controllers or off-TOE 3rd-party entities.
+by TOE components such as management controllers or non-TOE trusted entities.
 
 ### FPT_ROT_EXT.2.2
 
