@@ -242,24 +242,21 @@ updated.
 
 ### FPT_TUD_EXT.3.2
 
-The secure local update mechanism shall be used only to [selection:
-replace the manufacturer's original firmware image, recover from a corruption
+The secure local update mechanism shall be used only to recover from a corruption
 of a platform firmware that cannot be repaired using the authenticated update
-mechanism described in FPT_TUD_EXT.2].
+mechanism described in FPT_TUD_EXT.2.
+
+***This seems to be folding into the Recovery requirement--in fact the recovery requirement might go away***
 
 **Application Note:**
 
 This requirement identifies TOE implementations that allow a secure local update mechanism that
 updates the platform firmware without using the authenticated update mechanism. The secure local update
-mechanism shall ensure the authenticity and integrity of the firmware update  image by requiring a physical
+mechanism shall ensure the authenticity and integrity of the firmware update image by requiring a physical
 presence to the TOE. Examples of secure local updates mechanism include requiring entry of an
 administrator password or unlocking of a physical lock (e.g., a motherboard jumper) before permitting
 the firmware to be updated. The use of the local update mechanism is limited by the selection in
 FPT_TUD_EXT.3.2.
-
-The administrator guidance would include instructions for the administrator to use the local update
-mechanism interface. The ST author would add the FMT_SMF.1 SFR to include a management function
-to provide the administrator the ability to initiate the local update mechanism, as appropriate. 
 
 **Evaluation Activities**
 
@@ -270,33 +267,26 @@ secure local update functionality is implemented.
 
 **Guidance**
 
-The evaluator reviews the AGD guidance and shall 
-determine that the instructions for using the secure local update are clear and completely describe the
-actions required to complete a BIOS update including how to verify the update was successful. The
-evaluator tests the secure local update by following the instructions provided in the AGD guidance.
+The evaluator shall review the AGD guidance and shall ensure that the instructions for using the secure local
+update are clear and completely describe the actions required to complete a secure local firmware update, including how to verify
+the update was successful. 
 
 **Tests**
 
-The evaluators shall perform the following test(s):
+The evaluators shall perform the following test:
 
-* Test 1: The secure local update will be used only in two occasions: (1) load the first BIOS image,
-and/or (2) recover from a corruption of a system BIOS that cannot be fixed using the
-authenticated update mechanism. The evaluator may be able to create or obtain a BIOS image
-and use this mechanism after the authenticated update mechanism was not able to install a
-BIOS update.
+* Test 1: Get a broken TOE from the other test. Use this mechanism to recover.
 
 ## FPT_RVR_EXT.1 Platform Firmware Recovery
 
 ### FPT_RVR_EXT.1.1
 
-If the BIOS fails to update or fails to successfully boot, the
-TSF shall enter provide a maintenance mode where the ability to return to
-a secure state is provided by using secure local update mechanism
-described in FPT_TUD_EXT.3.
+If the firmware fails to update or fails to successfully boot, the TSF shall enter provide a maintenance mode where the ability to return to
+a secure state is provided by using secure local update mechanism described in FPT_TUD_EXT.3.
 
 **Application Note:**
 
-Providing a recovery mechanism for BIOS updates is optional. However, if the TOE provides recovery
+Providing a recovery mechanism for firmware updates is optional. However, if the TOE provides recovery
 mechanisms then this requirement would be included by the ST.
 
 The intent of this requirement is to enable the TSF to recover from a corrupted or malfunctioning
@@ -337,6 +327,30 @@ PC), to trigger the recovery process.
 good known version of the BIOS.
 
 
+## FCS_ENT_EXT.1 Entropy for Tenant Software (Optional)
+
+### FCS_ENT_EXT.1.1
+
+The TSF shall provide a mechanism to make entropy available to tenant software that
+meets some standard.
+
+**Application Notes**
+
+If this requirement is included in the ST, then there has to be an EAR.
+
+It is expected that the tenant software making use of the entropy is privileged operating system software.
+
+**TSS**
+
+Something has to describe how the entropy is obtained, and how it is made available to tenant software.
+
+**Guidance**
+
+And the guidance has to talk about how the OS goes about getting hold of this entropy. Or entropy components?
+
+This is really only for platforms that provide entropy specially.
+
+
 ### Other possible SFRs
 
 ## The TSF shall provide the ability to query the current version of the TSF
@@ -349,7 +363,9 @@ software.
 * without express consent of the administrator/user
 * unless expressly permitted by administrator-specified policy
 
-## The TSF shall provide entropy for tenant software that meets some standard.
+## Other platform security features could be added as optional requirements
+
+
 
 
 ----
