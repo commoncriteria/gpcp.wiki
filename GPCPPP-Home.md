@@ -148,7 +148,7 @@ successfully verified against the key store contents as specified in FCS_COP.1/S
 
 ### FPT_TUD_EXT.2.3
 
-The TOE shall take the following actions if signature verification of an update fails:
+The TOE shall take the following actions if signature verification of an update fails: (do we want to include other update failures? e.g. corrupted image)
 
 [**selection:**
 
@@ -167,6 +167,11 @@ The TOE shall take the following actions if signature verification of an update 
 ].
 
 **Application Note:**
+
+***This requirement does not allow an update architecture that allows installation of 
+an unauthenticated update, but detects the improper update using the integrity mechanism in FPT_ROT_EXT.2.
+Should we allow that? If so, we will have to add another selection to FPT_TUD_EXT.1 and another requirement
+to deal with that selection.***
 
 The platform firmware update mechanism employs digital signatures to ensure the authenticity of the
 firmware update image. The TSF provides a signature verification algorithm implementation and a key
@@ -188,43 +193,37 @@ a firmware update. This could be due to signature mismatch, or inability find a 
 
 **TSS**
 
-The evaluator shall examine the TSS to ensure that provides a comprehensive description 
-RTU is implemented
-by the TSF (i.e. the RTU key storage includes the public key or the hash of the public key).
-
-The TSS should cover the initialization process and the activities that are performed to ensure that the
-digital signature of the BIOS/RTU update image is verified before updating the BIOS/RTU. In performing 
-their review, the evaluators shall determine that the TSS contains a description of the digital signature
-verification process. The evaluators also shall look in other evidence (AGD, ADV and ATE) for
-descriptions of what will happen if the digital signature of the BIOS/RTU image cannot be verified
-successfully by the TSF (i.e. the BIOS/RTU image has not been signed, or signature cannot be verified
-using the key saved in the RTU, etc.).
+The evaluator shall examine the TSS to ensure that provides a comprehensive description of the 
+update process implemented by the TSF, including the digital signature verification process,
+and the contents of the key store and the mechanisms by
+which the key store and signature verification algorithm implementation is protected. 
 
 **Guidance**
 
-Something about the update procedure. In case the Admin or use needs to do something.
+The evaluator shall check the Guidance to ensure that it documents the TOE's response in case of 
+update failure, and how to configuring the response if it is configurable.
 
 **Tests**
 
 The evaluators shall perform the following tests:
 
-* Test 1: The evaluator determines the current version of the BIOS present in the TOE (system).
+* Test 1: The evaluator determines the current version of the platform firmware.
 After the update tests described in the following tests, the evaluator performs this activity again
-to verify that the version correctly corresponds to that of the updated BIOS.
+to verify that the version correctly corresponds to that of the updated firmware.
 
-* Test 2: The evaluator obtains or produces a legitimate update image of the BIOS using
+* Test 2: The evaluator obtains or produces a legitimate update image of the firmware using
 procedures described in the operational guidance and verifies that BIOS update is successfully
 loaded on the TOE. Perform a subset of other assurance activity tests to demonstrate that the
 update functions as expected.
 
-* Test 3: The evaluator obtains or produces an illegitimate BIOS update image(s) for each of the
+* Test 3: The evaluator obtains or produces an illegitimate firmware update image(s) for each of the
 following cases:
 
 a) unsigned image,
 
 b) signed with an incorrect key,
 
-c) signed with the correct key, but a corrupted BIOS image,
+c) signed with the correct key, but a corrupted firmware image,
 
 and attempts to install it on the TOE (system). The evaluator verifies that the TOE rejects all the
 attempted BIOS updates.
@@ -238,25 +237,25 @@ requirement FPT_TUD_EXT.1 from Appendix C.
 
 The TSF shall provide a secure local update mechanism [assignment:
 description of update mechanism(s)] that requires physical access to the
-TOE, by an authorized user, before permitting the system BIOS to be
+TOE, by an authorized user, before permitting the platform firmware to be
 updated.
 
 ### FPT_TUD_EXT.3.2
 
 The secure local update mechanism shall be used only to [selection:
-replace the manufacturer's original BIOS image, recover from a corruption
-of a system BIOS that cannot be fixed using the authenticated update
-mechanism described in FPT_BUA_EXT.1].
+replace the manufacturer's original firmware image, recover from a corruption
+of a platform firmware that cannot be repaired using the authenticated update
+mechanism described in FPT_TUD_EXT.2].
 
 **Application Note:**
 
-This requirement identifies BIOS implementations that include a secure local update mechanism that
-updates the system BIOS without using the authenticated update mechanism. The secure local update
-mechanism shall ensure the authenticity and integrity of the BIOS update image by requiring a physical
+This requirement identifies TOE implementations that allow a secure local update mechanism that
+updates the platform firmware without using the authenticated update mechanism. The secure local update
+mechanism shall ensure the authenticity and integrity of the firmware update  image by requiring a physical
 presence to the TOE. Examples of secure local updates mechanism include requiring entry of an
 administrator password or unlocking of a physical lock (e.g., a motherboard jumper) before permitting
-the BIOS to be updated. The use of the local update mechanism is limited by the selection in
-FPT_SLU_EXT.1.2.
+the firmware to be updated. The use of the local update mechanism is limited by the selection in
+FPT_TUD_EXT.3.2.
 
 The administrator guidance would include instructions for the administrator to use the local update
 mechanism interface. The ST author would add the FMT_SMF.1 SFR to include a management function
@@ -350,6 +349,7 @@ software.
 * without express consent of the administrator/user
 * unless expressly permitted by administrator-specified policy
 
+## The TSF shall provide entropy for tenant software that meets some standard.
 
 
 ----
