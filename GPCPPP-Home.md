@@ -48,9 +48,7 @@ by TOE components such as management controllers or non-TOE trusted entities.
 The TOE shall take the following actions if an integrity check specified in FPT_ROT_EXT.2.1 fails:
 
 * Halt,
-* Notify an administrator/user, and
-
-**Need to somehow indicate that this can be an audit event**
+* Notify an administrator/user ***by [selection: generating an audit event, [assignment: notification method]]***
 
 [**selection:** ***Stop all execution and shut down***, ***Initiate a Recovery process as specified in FPT_RVR_EXT.1***]
 
@@ -64,6 +62,8 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 
 **Application Note:** Notification of an administrator can take many forms. For server-class platforms, such notification could take the form of administrator alerts or audit events. For platforms without management controllers, notification could be achieved, for example, by blinking lights, beep codes, screen indications, or local logging.
 
+If ***generating an audit event*** is selected then FAU_GEN.1 must be included in the ST.
+
 **Evaluation Activities**
 
 **TSS**
@@ -72,7 +72,7 @@ The evaluator shall verify that the TSS describes the means by which initial int
 
 **Guidance**
 
-The evaluator shall examine the operational guidance to ensure that it describes the actions taken in case of failure to establish the integrity of the platform firmware root. If the actions are configurable, the guidance shall explain how they are configured.
+The evaluator shall examine the operational guidance to ensure that it describes the actions taken and notification methods used in case of failure to establish the integrity of the platform firmware root. If the actions are configurable, the guidance shall explain how they are configured.
 
 **Tests**
 
@@ -128,7 +128,7 @@ The TSF shall [selection:
 
 If the ST author selects "make no provision for platform firmware update," then the evaluator shall examine the TSS to ensure that it explains all ways of modifying platform firmware in the absence of any provided mechanism. For example, breaking open the case and prying a chip off the motherboard and then reprogramming the chip. The purpose of this activity is to ensure that the TOE does not implement a local update mechanism that does not meet the requirements of FPT_TUD_EXT.3.
 
-This requirement is met if the platform implements no means for updating platform firmware and the TSS describes a method for updating or replacing platform firmware that involves potentially destroying or damaging the TOE or some of its components. (QQQQ: The point here is to distinguish between secure local update and unauthorized physical update.)
+This requirement is met if the platform implements no means for updating platform firmware and the TSS describes a method for updating or replacing platform firmware that involves potentially destroying or damaging the TOE or some of its components.
 
 If the ST author selects "implement a secure platform update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.2 is satisfied.
 
@@ -139,43 +139,57 @@ If the ST author selects "implement a secure local platform update mechanism..."
 
 ### FPT_TUD_EXT.2.1
 
-The TSF shall authenticate all platform firmware updates using the digital
-signature algorithm specified in FCS_COP.1/Sig using the key store that
-contains [selection: the public key, hash value of the public key].
+The TSF shall authenticate all platform firmware updates before installation using the digital signature algorithm specified in FCS_COP.1/Sig and the protected key store that contains [selection: the public key, hash value of the public key].
 
 ### FPT_TUD_EXT.2.2
 
 The TSF shall permit installation of platform firmware updates only if the digital signature has been
-successfully verified as specified in FCS_COP.1/Sig.
+successfully verified against the key store contents as specified in FCS_COP.1/Sig.
 
 ### FPT_TUD_EXT.2.3
 
-What to do in case of authentication failure.
+The TOE shall take the following actions if signature verification of an update fails:
+
+[**selection:**
+
+* ***Continue execution without installing the update***
+* ***Halt***,
+* ***Notify an administrator/user by [selection: generating an audit event, [assignment: notification method]]***
+* ***Stop all execution and shut down***
+* ***Initiate a Recovery process as specified in FPT_RVR_EXT.1***
+
+][**selection:**
+
+* ***automatically***,
+* ***in accordance with administrator-configurable policy***,
+* ***by express determination of an administrator/user***
+
+].
 
 **Application Note:**
 
 The platform firmware update mechanism employs digital signatures to ensure the authenticity of the
-firmware update image. The TSF provides a RTU that contains a signature verification algorithm and a key
-store that includes the public key needed to verify the signature on the BIOS update image. The key
-store in the RTU shall include a public key used to verify the signature on a BIOS update image or a hash
-of the public key if a copy of the public key is provided with the BIOS update image. In the latter case,
-the update mechanism shall hash the public key provided with the BIOS update image, and ensure that
-it matches a hash which appears in the key store before using the provided public key to verify the
-signature on the BIOS update image. If the hash of the public key is selected, the ST author may iterate
-the FCS_COP.1/Sig requirement - to specify the hashing functions used.
+firmware update image. The TSF provides a signature verification algorithm implementation and a key
+store that includes the public key (or hash of the public key) needed to verify the signature of the
+firmware update image. The integrity of the algorithm implementation and key store is ensured by
+FPT_ROT_EXT.1 (if stored in immutable storage) and FPT_ROT_EXT.2 (if in mutable storage).
 
-The intent of this requirement is to specify that the authenticated BIOS update mechanism shall ensure
-that the BIOS update image has been digitally signed; and that the digital signature can be verified by
-using a public key before updating the BIOS. The requirement also specifies that the authenticated BIOS
-update mechanism allows installation of only BIOS updates that digital signature has been successfully
-verified by the TSF.
+The key store must include the public key that corresponds to the secret key used by the manufacturer
+to sign the firmware update, or a hash of the pubic key if a copy of the public key is provided with
+the firmware update image. In the latter case, the update mechanism hashes the public key provided 
+with the firmware update image to ensure that it matches a hash from the key store before using the 
+provided public key to verify the signature on the firmware update image. If the hash of the public key 
+is selected, the ST author may iterate the FCS_COP.1/Hash requirement - to specify the hashing functions used.
+
+In FPT_TUD_EXT.2.3 the ST author must select the TOE response to failure to authenticate the signature on
+a firmware update. This could be due to signature mismatch, or inability find a key hash in the key store.
 
 **Evaluation Activities**
 
 **TSS**
 
-The evaluator shall consult the TSS of the ST in performing the assurance activities for this requirement.
-The evaluator focuses on ensuring that the description is comprehensive in how the RTU is implemented
+The evaluator shall examine the TSS to ensure that provides a comprehensive description 
+RTU is implemented
 by the TSF (i.e. the RTU key storage includes the public key or the hash of the public key).
 
 The TSS should cover the initialization process and the activities that are performed to ensure that the
