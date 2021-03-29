@@ -1,4 +1,24 @@
 
+* FPT_ROT_EXT.1 Platform Integrity Root
+* FPT_ROT_EXT.2 Platform Integrity Extension
+* FPT_PPF_EXT.1 Protection of Platform Firmware and Critical Data
+* FPT_TUD_EXT.1 Trusted Update of Platform Firmware
+* FPT_TUD_EXT.2 Secure Platform Firmware Update Mechanism
+* FPT_TUD_EXT.3 Secure Local Platform Firmware Update Mechanism
+* (FPT_TUD_EXT.4 Unauthenticated Firmware Update)
+* FPT_RVR_EXT.1 Platform Firmware Recovery
+* FCS_ENT_EXT.1 Entropy for Tenant Software (Optional)
+
+* Query the platform firmware version
+* Initiate updates to TSF software.
+* Anti-rollback
+* Physical protections?
+* Covert/Side-channel mitigations?
+* Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
+* Trusted execution environment for tenant software
+
+--
+
 ## FPT_ROT_EXT.1 Platform Integrity Root
 
 ### FPT_ROT_EXT.1.1
