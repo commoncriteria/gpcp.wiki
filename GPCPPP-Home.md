@@ -148,7 +148,7 @@ successfully verified against the key store contents as specified in FCS_COP.1/S
 
 ### FPT_TUD_EXT.2.3
 
-The TOE shall take the following actions if signature verification of an update fails: (do we want to include other update failures? e.g. corrupted image)
+The TOE shall take the following actions if signature verification of an update fails: **(do we want to include other update failures? e.g. corrupted image)**
 
 [**selection:**
 
@@ -171,7 +171,8 @@ The TOE shall take the following actions if signature verification of an update 
 ***This requirement does not allow an update architecture that allows installation of 
 an unauthenticated update, but detects the improper update using the integrity mechanism in FPT_ROT_EXT.2.
 Should we allow that? If so, we will have to add another selection to FPT_TUD_EXT.1 and another requirement
-to deal with that selection.***
+to deal with that selection. So the choices would then be 1) no update, 2) authenticated update, 3)unauthenticated update 
+followed by integrity check, 4) secure local update***
 
 The platform firmware update mechanism employs digital signatures to ensure the authenticity of the
 firmware update image. The TSF provides a signature verification algorithm implementation and a key
@@ -197,6 +198,7 @@ The evaluator shall examine the TSS to ensure that provides a comprehensive desc
 update process implemented by the TSF, including the digital signature verification process,
 and the contents of the key store and the mechanisms by
 which the key store and signature verification algorithm implementation is protected. 
+If hash of a public key is selected, the TSS must document the hash algorithm and digest size used.
 
 **Guidance**
 
@@ -225,11 +227,8 @@ b) signed with an incorrect key,
 
 c) signed with the correct key, but a corrupted firmware image,
 
-and attempts to install it on the TOE (system). The evaluator verifies that the TOE rejects all the
-attempted BIOS updates.
-
-If the TSF can be updated separately from the system BIOS, the ST author should include the
-requirement FPT_TUD_EXT.1 from Appendix C.
+and attempts to install the update on the TOE. The evaluator verifies that the TOE rejects all the
+attempted firmware updates.
 
 ## FPT_TUD_EXT.3 Secure Local Platform Firmware Update Mechanism
 
@@ -244,9 +243,7 @@ updated.
 
 The secure local update mechanism shall be used only to recover from a corruption
 of a platform firmware that cannot be repaired using the authenticated update
-mechanism described in FPT_TUD_EXT.2.
-
-***This seems to be folding into the Recovery requirement--in fact the recovery requirement might go away***
+mechanism described in FPT_TUD_EXT.2. (unless there is no authenticated update mechanism?? Do we really need this restriction?)
 
 **Application Note:**
 
@@ -275,36 +272,42 @@ the update was successful.
 
 The evaluators shall perform the following test:
 
-* Test 1: Get a broken TOE from the other test. Use this mechanism to recover.
+* Test 1: Get a broken TOE from the other test. Use this mechanism to recover. ????
 
 ## FPT_RVR_EXT.1 Platform Firmware Recovery
 
 ### FPT_RVR_EXT.1.1
 
 If the firmware fails to update or fails to successfully boot, the TSF shall enter provide a maintenance mode where the ability to return to
-a secure state is provided by using secure local update mechanism described in FPT_TUD_EXT.3.
+a secure state through 
+
+**[selection:**
+
+* the secure local update mechanism described in FPT_TUD_EXT.3,
+* automatic reversion to a known-good firmware image,
+* automatic reversion to the prior firmware image,
+* automatic reversion to a firmware recovery image that puts the TOE into a maintenance mode
+
+**].**
 
 **Application Note:**
 
 Providing a recovery mechanism for firmware updates is optional. However, if the TOE provides recovery
 mechanisms then this requirement would be included by the ST.
 
-The intent of this requirement is to enable the TSF to recover from a corrupted or malfunctioning
-system BIOS that can not be corrected using the authenticated BIOS update mechanism. The TSF will
-provide mechanisms to allow a user with physical presence during the boot process to replace the
-current system BIOS with a known good version and configuration. The administrator guidance would
-include instructions for the administrator to follow a recovery process. The ST author would include the
-FMT_SMF.1 to describe a security management function to provide the administrator the ability to
-manually recover the BIOS through this process.
+The intent of this requirement is to enable the TSF to recover from corrupted, malfunctioning, or inauthentic
+platform firmware that can not be corrected using the FPT_TUD_EXT.2 authenticated firmware update mechanism. 
 
-Note that this requirement has a dependency on FPT_TUD_EXT.3, Secure Local Update. 
+The TSF may provide mechanisms to allow a user with physical presence during the boot process to replace the
+current platform firmware with a known good version and configuration as specified in FPT_TUD_EXT.3. It may 
+make provision for the platform firmware to revert to a known-good image or from a pre-positioned recovery image.
 
 **Evaluation Activities**
 
 **TSS**
 
-The evaluator shall examine the TSS section to confirm that it describes how the BIOS recovery
-mechanism works to ensure only the proper version of the BIOS is installed. 
+The evaluator shall examine the TSS section to confirm that it describes how the platform firmware recovery
+mechanism works to ensure only the proper version of the firmware is installed. 
 
 **Guidance**
 
@@ -319,12 +322,12 @@ by following the instructions provided in the AGD guidance.
 
 The evaluators shall perform the following test(s):
 
-* Test 1: To test this requirement, the evaluator may stop the BIOS updating process by forcing
-shutdown of the PC system before the BIOS update is completed (for example by unplugging the
-PC), to trigger the recovery process.
+* Test 1: To test this requirement, the evaluator may stop the firmware updating process by forcing
+shutdown of the TOE system before the firmware update is completed (for example by removing power), 
+to trigger the recovery process. (And then I guess, see what happens).
 
-* Test 2: The evaluator will use the secure local update mechanisms to update the BIOS with the
-good known version of the BIOS.
+* Test 2: The evaluator will use the secure local update mechanisms to update the TOE with the
+good known version of the firmware. (This test would be covered by the TUD 3 testing--so not needed here)
 
 
 ## FCS_ENT_EXT.1 Entropy for Tenant Software (Optional)
@@ -353,8 +356,7 @@ This is really only for platforms that provide entropy specially.
 
 ### Other possible SFRs
 
-## The TSF shall provide the ability to query the current version of the TSF
-software.
+## The TSF shall provide the ability to query the current version of the TSF software. (either programmatically, or some manner accessible to the user or administrator).
 
 ## The TSF shall provide the ability to initiate updates to TSF software.
 
@@ -362,8 +364,18 @@ software.
 * using the secure local update mechanism
 * without express consent of the administrator/user
 * unless expressly permitted by administrator-specified policy
+* never
+* always
 
-## Other platform security features could be added as optional requirements
+## Other platform security features could be added as optional requirements:
+
+* Other self-protections
+** Physical protections?
+** Covert/Side-channel mitigations?
+* Security services for tenant software (things an OS can use for itself and pass along to its own tenants)
+** Anti-exploitation mitigations (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
+** Trusted execution environment
+** Provision of Entropy
 
 
 
