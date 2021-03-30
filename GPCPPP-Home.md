@@ -7,7 +7,7 @@
 * FPT_TUD_EXT.3 Secure Local Platform Firmware Update Mechanism
 * (FPT_TUD_EXT.4 Unauthenticated Firmware Update)
 * FPT_RVR_EXT.1 Platform Firmware Recovery
-* FCS_ENT_EXT.1 Entropy for Tenant Software (Optional)
+* FCS_ENT_EXT.1 Entropy for Tenant Software (Optional) 
 
 * Query the platform firmware version
 * Initiate updates to TSF software.
@@ -16,7 +16,12 @@
 * Covert/Side-channel mitigations?
 * Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
 * Trusted execution environment for tenant software
-
+* Interface with a DSC
+* platform-provided cryptographic services (possibly through a DSC)
+** entropy
+** random numbers
+** AES instructions
+ 
 --
 
 ## FPT_ROT_EXT.1 Platform Integrity Root
@@ -354,7 +359,7 @@ good known version of the firmware. (This test would be covered by the TUD 3 tes
 
 ### FCS_ENT_EXT.1.1
 
-The TSF shall provide a mechanism to make entropy available to tenant software that
+The TSF shall provide a mechanism to make platform-generated entropy available to tenant software that
 meets some standard.
 
 **Application Notes**
