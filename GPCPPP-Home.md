@@ -331,7 +331,7 @@ a secure state through
 **[selection:**
 
 * the secure local update mechanism described in FPT_TUD_EXT.3,
-* automatic reversion to a known-good firmware image,
+* automatic reversion to a known-good or recovery firmware image,
 * automatic reversion to the prior firmware image,
 * automatic reversion to a firmware recovery image that puts the TOE into a maintenance mode
 
