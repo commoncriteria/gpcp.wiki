@@ -30,11 +30,11 @@
 *   Random-Bit Generation (FCS_RBG_EXT.1, [FCS_ENT_EXT.1])
 *   RNG Seeding FCS_RBG_EXT.1, [FCS_RBG_EXT.2]
 *   Key Wrapping (FCS_COP.1/KeyEnc)
-*   Cryptographic Hashing (FCS_COP.1/Hash)
+*   Cryptographic Hashing (FCS_COP.1/Hash) **
 *   Cryptographic Keyed Hash (FCS_COP.1/HMAC)
 *   Password Hashing (PBKDF) [FCS_COP.1/PBKDF]
 *   Signature Generation (FCS_COP.1/SigGen)
-*   Signature Verification (FCS_COP.1/SigVer)
+*   Signature Verification (FCS_COP.1/SigVer) **
 *   Factory Reset FDP_FRS_EXT.1, [FDP_FRS_EXT.2]
 *   Destroy Persistent Secrets (FCS_CKM.4)
 *   Set Root Encryption Key (mutable H/W) (FCS_STG_EXT.1)
