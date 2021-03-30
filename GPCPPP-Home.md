@@ -16,12 +16,31 @@
 * Covert/Side-channel mitigations?
 * Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
 * Trusted execution environment for tenant software
-* Interface with a DSC
-* platform-provided cryptographic services (possibly through a DSC)
-** entropy
-** random numbers
-** AES instructions
- 
+
+* Platform-provided cryptographic services (possibly through a DSC) 
+*   entropy (EAR)
+*   Asymmetric-Key Generation [FCS_CKM.1/AK]
+*   Symmetric-Key Generation [FCS_CKM.1/SK]
+*   Private-Key Cryptography (FCS_CKM.2)
+*   Public-Key Cryptography (FCS_CKM.2)
+*   Symmetric-Key Cryptography (FCS_COP.1/SKC, [FTP_CCMP_EXT.1,FTP_GCMP_EXT.1])
+*   KEK Creation (FCS_CKM.1/KEK)
+*   Random-Bit Generation (FCS_RBG_EXT.1, [FCS_ENT_EXT.1])
+*   RNG Seeding FCS_RBG_EXT.1, [FCS_RBG_EXT.2]
+*   Key Wrapping (FCS_COP.1/KeyEnc)
+*   Cryptographic Hashing (FCS_COP.1/Hash)
+*   Cryptographic Keyed Hash (FCS_COP.1/HMAC)
+*   Password Hashing (PBKDF) [FCS_COP.1/PBKDF]
+*   Signature Generation (FCS_COP.1/SigGen)
+*   Signature Verification (FCS_COP.1/SigVer)
+*   Factory Reset FDP_FRS_EXT.1, [FDP_FRS_EXT.2]
+*   Destroy Persistent Secrets (FCS_CKM.4)
+*   Set Root Encryption Key (mutable H/W) (FCS_STG_EXT.1)
+*   Store Persistent Secrets (FCS_STG_EXT.1-3)
+*   Wrap Transient Secrets (FCS_STG_EXT.1-3)
+*   Get Time Stamp (FPT_STM.1)
+*   Cryptographic Self-Tests (FPT_TST.1)
+
 --
 
 ## FPT_ROT_EXT.1 Platform Integrity Root
