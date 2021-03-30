@@ -8,19 +8,19 @@
 * (FPT_TUD_EXT.4 Unauthenticated Firmware Update)
 * FPT_RVR_EXT.1 Platform Firmware Recovery
 
+**Extended Core**
 * Query the platform firmware version
 * Initiate updates to TSF software.
 * Anti-rollback
-* Physical protections?
+* Physical protections
 * Covert/Side-channel mitigations?
-* FCS_ENT_EXT.1 Entropy for Tenant Software (Optional) 
 
-**
+**Tenant Services**
 * Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
 * Trusted execution environment for tenant software
+* FCS_ENT_EXT.1 Entropy for Tenant Software (Optional) 
 
-* Platform-provided cryptographic services (possibly through a DSC) 
-*   entropy (EAR)
+**Platform-provided cryptographic services (possibly through a DSC)**
 *   Asymmetric-Key Generation [FCS_CKM.1/AK]
 *   Symmetric-Key Generation [FCS_CKM.1/SK]
 *   Private-Key Cryptography (FCS_CKM.2)
