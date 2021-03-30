@@ -13,6 +13,8 @@
 * Initiate updates to TSF software.
 * Anti-rollback
 * Physical protections
+* AES support
+* Random
 
 **Tenant Services**
 * Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
