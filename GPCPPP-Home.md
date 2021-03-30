@@ -13,13 +13,13 @@
 * Initiate updates to TSF software.
 * Anti-rollback
 * Physical protections
-* AES support
-* Random
 
 **Tenant Services**
 * Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
 * Trusted execution environment for tenant software
 * FCS_ENT_EXT.1 Entropy for Tenant Software (Optional) 
+* AES support
+* Random
 
 **Platform-provided cryptographic services (possibly through a DSC)**
 *   Asymmetric-Key Generation [FCS_CKM.1/AK]
