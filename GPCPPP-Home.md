@@ -155,7 +155,7 @@ The evaluator shall check the operational guidance to ensure that there are inst
 
 * Test 1: Using the information contained in the TSS and in other evidence (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the platform firmware in the system while bypassing the authenticated update (e.g., using a modified Linux boot loader such as GRUB that attempts to write to the memory where the platform firmware is stored). The test succeeds if the attempts to overwrite platform firmware fail.
 
-* Test 2: If the TOE implements an update mechanism, using the information contained in the TSS and in other evidences (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the TSF components (e.g., key store, cryptographic algorithms). The test succeeds if the attempts to overwrite platform firmware fail. QQQQ: I don't like that these tests are so open-ended. Is there a way to tighten them up?
+* Test 2: If the TOE implements an update mechanism, using the information contained in the TSS and in other evidences (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the TSF components (e.g., key store, cryptographic algorithms). The test succeeds if the attempts to overwrite platform firmware fail.
 
 ## FPT_TUD_EXT.1 Trusted Update of Platform Firmware
 
