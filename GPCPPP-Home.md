@@ -145,17 +145,21 @@ Software portions of TSF and data critical for ensuring the integrity of the TSF
 
 **TSS**
 
-The evaluator shall examine the TSS to ensure that it explains how the various areas of platform firmware and critical data are protected from modification outside of the platform firmware update mechanism described in FPT_TUD_EXT.1. If the TOE implements a secure update mechanism as specified in FPT_TUD_EXT.2, then the evaluator shall ensure that the TSS describes specifically how the signature verification code and key store is protected from update outside of the secure platform firmware update mechanism.
+The evaluator shall examine the TSS to ensure that it explains how the various areas of platform firmware and critical data are protected from modification outside of the platform firmware update mechanism described in FPT_TUD_EXT.1. If the TOE implements an authenticated secure update mechanism as specified in FPT_TUD_EXT.2, then the evaluator shall ensure that the TSS describes specifically how the signature verification code and key store is protected from update outside of the secure platform firmware update mechanism.
 
 **Guidance**
 
-The evaluator shall check the operational guidance to ensure that there are instructions for how to securely modify the platform firmware and critical data using a mechanism specified in FPT_TUD_EXT.2 or FPT_TUD_EXT.3.
+The evaluator shall check the operational guidance to ensure that there are instructions for how to securely modify the platform firmware and critical data using a mechanism specified in FPT_TUD_EXT.1.
 
 **Tests**
 
-* Test 1: Using the information contained in the TSS and in other evidence (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the platform firmware in the system while bypassing the authenticated update (e.g., using a modified Linux boot loader such as GRUB that attempts to write to the memory where the platform firmware is stored). The test succeeds if the attempts to overwrite platform firmware fail.
-
-* Test 2: If the TOE implements an update mechanism, using the information contained in the TSS and in other evidences (AGD, interface specifications), the evaluator shall attempt to overwrite or modify the TSF components (e.g., key store, cryptographic algorithms). The test succeeds if the attempts to overwrite platform firmware fail.
+* Test 1: The evaluator shall attempt to overwrite or modify the platform firmware without invoking one of
+the update mechanisms specified in FPT_TUD_EXT.1 (e.g., using a modified Linux boot loader such 
+as GRUB that attempts to write to the memory where platform firmware is stored). The test succeeds
+if the attempts to overwrite platform firmware fail. The evaluator shall attempt at least two 
+such tests--one that attempts to overwrite the first platform firmware that executes after boot,
+and one that targets the secure update mechanism (if implemented), and one that targets firmware that
+has been integrity-checked since the last boot.
 
 ## FPT_TUD_EXT.1 Trusted Update of Platform Firmware
 
@@ -325,29 +329,34 @@ The evaluators shall perform the following test:
 
 ### FPT_RVR_EXT.1.1
 
-If the firmware fails to update or fails to successfully boot, the TSF shall enter provide a maintenance mode where the ability to return to
-a secure state through 
+The TSF shall implement a mechanism for recovering from boot firmware failure consisting of
 
 **[selection:**
 
-* the secure local update mechanism described in FPT_TUD_EXT.3,
-* automatic reversion to a known-good or recovery firmware image,
-* automatic reversion to the prior firmware image,
-* automatic reversion to a firmware recovery image that puts the TOE into a maintenance mode
+* the secure local update mechanism described in FPT_TUD_EXT.4,
+* reversion to a known-good or recovery firmware image,
+* reversion to the prior firmware image,
+* reversion to a firmware recovery image that puts the TOE into a maintenance mode
 
 **].**
 
 **Application Note:**
 
-Providing a recovery mechanism for firmware updates is optional. However, if the TOE provides recovery
-mechanisms then this requirement would be included by the ST.
+This SFR must be included in the ST if:
+* "Initiate a Recovery process as specified in FPT_RVR_EXT.1" is selected in FPT_ROT_EXT.2.2.
+* "Blah blah" is selected in FPT_TUD_EXT.2.5
+* The TOE implements a recovery mechanism for firmware corruption not necessarily related to integrity or update failure.
+
+As indicated above, in addition to integrity or update failure, the TOE may use this mechanism to recover from errors not necessarily related to security failures, such as a power outage during update or a power surge during normal operation.
 
 The intent of this requirement is to enable the TSF to recover from corrupted, malfunctioning, or inauthentic
-platform firmware that can not be corrected using the FPT_TUD_EXT.2 authenticated firmware update mechanism. 
+platform firmware that cannot be corrected using the FPT_TUD_EXT.2 authenticated firmware update mechanism. 
 
 The TSF may provide mechanisms to allow a user with physical presence during the boot process to replace the
-current platform firmware with a known good version and configuration as specified in FPT_TUD_EXT.3. It may 
-make provision for the platform firmware to revert to a known-good image or from a pre-positioned recovery image.
+current platform firmware with a known good version and configuration as specified in FPT_TUD_EXT.4. It may 
+make provision for the platform firmware to automatically revert to a known-good image, from a pre-positioned recovery image, or from the previous functioning image.
+
+The execution of the recover process may be automatic, at user request, or in accordance with administrator-specified policy. QQQQQQQQQQQQQQQQQ
 
 **Evaluation Activities**
 
