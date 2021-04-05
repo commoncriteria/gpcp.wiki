@@ -161,6 +161,60 @@ such tests--one that attempts to overwrite the first platform firmware that exec
 and one that targets the secure update mechanism (if implemented), and one that targets firmware that
 has been integrity-checked since the last boot.
 
+## FPT_RVR_EXT.1 Platform Firmware Recovery
+
+### FPT_RVR_EXT.1.1
+
+The TSF shall implement a mechanism for recovering from boot firmware failure consisting of
+
+**[selection:**
+
+* the secure local update mechanism described in FPT_TUD_EXT.4,
+* installation of a known-good or recovery firmware image,
+* reversion to the prior firmware image,
+* installation of a recovery image that puts the TOE into a maintenance mode
+
+**].**
+
+**Application Note:**
+
+This SFR must be included in the ST if:
+* "Initiate a Recovery process as specified in FPT_RVR_EXT.1" is selected in FPT_ROT_EXT.2.2.
+* "Initiate a Recovery process as specified in FPT_RVR_EXT.1" is selected in FPT_TUD_EXT.2.5
+* The TOE implements a recovery mechanism for firmware corruption not necessarily related to integrity or update failure.
+
+As indicated above, in addition to integrity or update failure, the TOE may use a recovery 
+mechanism to deal with non-security-related failures, such as a power outage during update or a power surge during normal operation.
+
+The recovery process may be initiated automatically on failure, as the result of Administrator/User action, or as the result of pre-configured policy. The action taken may depend on the nature of the failure as specified in FPT_ROT_EXT.2.2 and FPT_TUD_EXT.2.5.
+
+**Evaluation Activities**
+
+**TSS**
+
+The evaluator shall examine the TSS section to confirm that it describes how the platform 
+firmware recovery mechanism works and the conditions under which it is invoked. 
+
+**Guidance**
+
+The evaluator shall examine the guidance to ensure that is describes how to configure the 
+conditions under which the recovery mechanism is initiated (if configurable).
+
+**Tests**
+
+The evaluators shall perform the following test(s):
+
+* Test 1: To test this requirement, the evaluator shall trigger the recovery process
+either by forcing an update error or a boot integrity failure and observing that 
+the recovery process has been initiated.
+
+* Test 2: The evaluator will engage with the recovery process as necessary, and after recovery
+will determine the version of the current firmware image. The test is passed 
+if the resultant image is as expected in accordance with policy and the selections
+in FPT_RVR_EXT.1.1. If the recovery process uses the secure
+local update process as specified in FPT_TUD_EXT.4, then this test is satisfied by
+testing of that requirement.
+
 ## FPT_TUD_EXT.1 Trusted Update of Platform Firmware
 
 ### FPT_TUD_EXT.1.1
@@ -325,65 +379,6 @@ The evaluators shall perform the following test:
 
 * Test 1: Get a broken TOE from the other test. Use this mechanism to recover. ????
 
-## FPT_RVR_EXT.1 Platform Firmware Recovery
-
-### FPT_RVR_EXT.1.1
-
-The TSF shall implement a mechanism for recovering from boot firmware failure consisting of
-
-**[selection:**
-
-* the secure local update mechanism described in FPT_TUD_EXT.4,
-* reversion to a known-good or recovery firmware image,
-* reversion to the prior firmware image,
-* reversion to a firmware recovery image that puts the TOE into a maintenance mode
-
-**].**
-
-**Application Note:**
-
-This SFR must be included in the ST if:
-* "Initiate a Recovery process as specified in FPT_RVR_EXT.1" is selected in FPT_ROT_EXT.2.2.
-* "Blah blah" is selected in FPT_TUD_EXT.2.5
-* The TOE implements a recovery mechanism for firmware corruption not necessarily related to integrity or update failure.
-
-As indicated above, in addition to integrity or update failure, the TOE may use this mechanism to recover from errors not necessarily related to security failures, such as a power outage during update or a power surge during normal operation.
-
-The intent of this requirement is to enable the TSF to recover from corrupted, malfunctioning, or inauthentic
-platform firmware that cannot be corrected using the FPT_TUD_EXT.2 authenticated firmware update mechanism. 
-
-The TSF may provide mechanisms to allow a user with physical presence during the boot process to replace the
-current platform firmware with a known good version and configuration as specified in FPT_TUD_EXT.4. It may 
-make provision for the platform firmware to automatically revert to a known-good image, from a pre-positioned recovery image, or from the previous functioning image.
-
-The execution of the recover process may be automatic, at user request, or in accordance with administrator-specified policy. QQQQQQQQQQQQQQQQQ
-
-**Evaluation Activities**
-
-**TSS**
-
-The evaluator shall examine the TSS section to confirm that it describes how the platform firmware recovery
-mechanism works to ensure only the proper version of the firmware is installed. 
-
-**Guidance**
-
-The evaluator reviews the
-AGD guidance and shall determine that the instructions for using the secure local update process will
-allow manual recovery. The interface description in the guidance document is checked to ensure it is
-consistent with the details of how the mechanism works (e.g., there are no options or parameters of an
-interface that provide a function or feature not captured in the TSS). The evaluator verifies the process
-by following the instructions provided in the AGD guidance.
-
-**Tests**
-
-The evaluators shall perform the following test(s):
-
-* Test 1: To test this requirement, the evaluator may stop the firmware updating process by forcing
-shutdown of the TOE system before the firmware update is completed (for example by removing power), 
-to trigger the recovery process. (And then I guess, see what happens).
-
-* Test 2: The evaluator will use the secure local update mechanisms to update the TOE with the
-good known version of the firmware. (This test would be covered by the TUD 3 testing--so not needed here)
 
 
 ## FCS_ENT_EXT.1 Entropy for Tenant Software (Optional)
