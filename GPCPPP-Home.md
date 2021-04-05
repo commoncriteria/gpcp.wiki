@@ -221,47 +221,90 @@ testing of that requirement.
 
 The TSF shall [selection:
 * make no provision for platform firmware update,
-* implement a secure platform firmware update mechanism as described in FPT_TUD_EXT.2,
-* implement a secure local platform firmware update mechanism described in FPT_TUD_EXT.3
+* implement an authenticated platform firmware update mechanism as described in FPT_TUD_EXT.2,
+* implement an unauthenticated platform firmware update mechanism as described in FPT_TUD_EXT.3
+* implement a secure local platform firmware update mechanism described in FPT_TUD_EXT.4
 ].
 
-**Application Note:** The secure platform firmware update mechanism is used for verifying the authenticity and integrity of platform firmware updates. If platform firmware is immutable (not updateable by any means) then the ST author must select "make no provision for platform firmware update." If platform firmware is modifiable only through a local update requiring physical presence at the platform, then the ST author must select "implement a secure local update process..." and include FPT_TUD_EXT.3 in the ST. If the platform implements an update mechanism that does not require physical presence at the platform, then the ST author selects "implement a secure platform update mechanism..." and include FPT_TUD_EXT.2 in the ST.
+**Application Note:** The purpose of the platform firmware update mechanism is to ensure the authenticity and integrity of platform firmware updates. 
+
+If platform firmware is immutable (not updateable by any non-destructive means) then the ST author must select "make no provision for platform firmware update." 
+
+If platform firmware is modifiable only through a local update requiring physical presence at the platform, then the ST author must select "implement a secure local update process..." and include FPT_TUD_EXT.4 in the ST. 
+
+If the platform implements an update mechanism that does not require physical presence at the platform, and that authenticates firmware updates prior to installing them, then the ST author selects "implement an authenticated platform update mechanism..." and include FPT_TUD_EXT.2 in the ST.
+
+If the platform implements an update mechanism that does not require physical presence at the
+platform, and that does not authenticate firmware updates prior to installing them,
+then the ST author selects "implement an unauthenticated platform update mechanism..." and include FPT_TUD_EXT.3 in the ST.
 
 **Evaluation Activities**
 
 **TSS**
 
-If the ST author selects "make no provision for platform firmware update," then the evaluator shall examine the TSS to ensure that it explains all ways of modifying platform firmware in the absence of any provided mechanism. For example, breaking open the case and prying a chip off the motherboard and then reprogramming the chip. The purpose of this activity is to ensure that the TOE does not implement a local update mechanism that does not meet the requirements of FPT_TUD_EXT.3.
+If the ST author selects "make no provision for platform firmware update," then the 
+evaluator shall examine the TSS to ensure that it explains all ways of modifying platform 
+firmware in the absence of any provided mechanism. For example, breaking open the case
+and prying a chip off the motherboard and then reprogramming the chip. The purpose of this
+activity is to ensure that the TOE does not implement a local update mechanism that does not
+meet the requirements of FPT_TUD_EXT.4.
 
-This requirement is met if the platform implements no means for updating platform firmware and the TSS describes a method for updating or replacing platform firmware that involves potentially destroying or damaging the TOE or some of its components.
+This requirement is met if the platform implements no means for updating platform firmware
+and the TSS describes a method for updating or replacing platform firmware that involves
+potentially destroying or damaging the TOE or some of its components.
 
-If the ST author selects "implement a secure platform update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.2 is satisfied.
+If the ST author selects "implement an authenticated platform firmware update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.2 is satisfied.
 
 If the ST author selects "implement a secure local platform update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.3 is satisfied.
 
+If the ST author selects "implement a secure local platform update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.4 is satisfied.
 
-## FPT_TUD_EXT.2 Secure Platform Firmware Update Mechanism
+## FPT_TUD_EXT.2 Platform Firmware Authenticated Update Mechanism
 
 ### FPT_TUD_EXT.2.1
 
 The TSF shall authenticate all platform firmware updates before installation using the digital signature algorithm specified in FCS_COP.1/Sig and the protected key store that contains [selection: the public key, hash value of the public key].
 
+**Application Note**
+
+The ST must include FCS_COP.1/Hash if "hash value of the public key" is selected.
+
 ### FPT_TUD_EXT.2.2
 
 The TSF shall permit installation of platform firmware updates only if the digital signature has been
-successfully verified against the key store contents as specified in FCS_COP.1/Sig.
+successfully verified against the key store contents as specified in FCS_COP.1/SigVer and
+
+[selection: the version number of the platform firmware update is more recent than the version number of the current installed platform firmware, no other conditions].
+
+**Application Note**
+The ST author should make the selection above if the TSF supports rollback prevention. That is, the TSF does not allow "update" to an older version of the platform firmware. In general, this should be permitted only through a secure local update mechanism at the express direction of an Administrator/User.
 
 ### FPT_TUD_EXT.2.3
 
-The TOE shall take the following actions if signature verification of an update fails: **(do we want to include other update failures? e.g. corrupted image)**
+The TSF shall include an observable platform firmware version identifier that is accessible by the update mechanism and includes information that enables the update mechanism to determine the relative order of updates.
+
+### FPT_TUD_EXT.2.4
+
+The TSF shall provide an observable indication of the success or failure of the update operation.
+
+**Application Note**
+For success, this should be an indication of the version number of the newly installed firmware. 
+For failure, see FPT_TUD_EXT.2.5.
+
+### FPT_TUD_EXT.2.5
+
+The TOE shall take the following actions if a platform firmware update signature
+verification fails, or a platform firmware update fails for any other reason:
+
+* Do not install the update, 
+* Notify an administrator/user by [selection: generating an audit event, [assignment: notification method]], and
 
 [**selection:**
 
-* ***Continue execution without installing the update***
+* ***Continue execution,***
 * ***Halt***,
-* ***Notify an administrator/user by [selection: generating an audit event, [assignment: notification method]]***
 * ***Stop all execution and shut down***
-* ***Initiate a Recovery process as specified in FPT_RVR_EXT.1***
+* ***Initiate a recovery process as specified in FPT_RVR_EXT.1***
 
 ][**selection:**
 
@@ -273,67 +316,58 @@ The TOE shall take the following actions if signature verification of an update 
 
 **Application Note:**
 
-***This requirement does not allow an update architecture that allows installation of 
-an unauthenticated update, but detects the improper update using the integrity mechanism in FPT_ROT_EXT.2.
-Should we allow that? If so, we will have to add another selection to FPT_TUD_EXT.1 and another requirement
-to deal with that selection. So the choices would then be 1) no update, 2) authenticated update, 3)unauthenticated update 
-followed by integrity check, 4) secure local update***
+The platform firmware authenticated update mechanism employs digital signatures to ensure the authenticity of the firmware update image. The TSF includes a signature verification algorithm and a key store containing the public key needed to verify the signature on the firmware update image.
 
-The platform firmware update mechanism employs digital signatures to ensure the authenticity of the
-firmware update image. The TSF provides a signature verification algorithm implementation and a key
-store that includes the public key (or hash of the public key) needed to verify the signature of the
-firmware update image. The integrity of the algorithm implementation and key store is ensured by
-FPT_ROT_EXT.1 (if stored in immutable storage) and FPT_ROT_EXT.2 (if in mutable storage).
+A hash of the public key may be stored if a copy of the public key is provided with firmware
+update images. In this case, the update mechanism shall hash the public key provided with the update 
+image, and ensure that it matches a hash which appears in the key store before using the provided public key to verify the signature of the update image. If the hash of the public key is selected, the ST author may iterate the FCS_COP.1/Hash requirement to specify the hashing functions used.
 
-The key store must include the public key that corresponds to the secret key used by the manufacturer
-to sign the firmware update, or a hash of the pubic key if a copy of the public key is provided with
-the firmware update image. In the latter case, the update mechanism hashes the public key provided 
-with the firmware update image to ensure that it matches a hash from the key store before using the 
-provided public key to verify the signature on the firmware update image. If the hash of the public key 
-is selected, the ST author may iterate the FCS_COP.1/Hash requirement - to specify the hashing functions used.
+An indication of success or failure can be generation of an audit event by a management subsystem, a beep code, an updated version number on a splash screen, or simple failure to continue functioning.
 
-In FPT_TUD_EXT.2.3 the ST author must select the TOE response to failure to authenticate the signature on
-a firmware update. This could be due to signature mismatch, or inability find a key hash in the key store.
+If the update mechanism generates audit events, the ST author shall make the appropriate selections
+from the audit events table
 
 **Evaluation Activities**
 
 **TSS**
 
-The evaluator shall examine the TSS to ensure that provides a comprehensive description of the 
-update process implemented by the TSF, including the digital signature verification process,
-and the contents of the key store and the mechanisms by
-which the key store and signature verification algorithm implementation is protected. 
-If hash of a public key is selected, the TSS must document the hash algorithm and digest size used.
+The evaluator shall ensure that the TSS includes a comprehensive description of how the 
+authentication of platform firmware updates is implemented by the TSF. The TSS should cover the 
+initialization process and the activities that are performed to ensure that the
+digital signature of the update image is verified before modification of the firmware.
+
+The evaluator shall examine the TSF to ensure that it describes the platform firmware version identifier and explains its meaning and encoding.
+
+The evaluator shall also ensure that the TSS describes the actions taken by the TSF is 
+an update image fails authentication.
 
 **Guidance**
 
-The evaluator shall check the Guidance to ensure that it documents the TOE's response in case of 
-update failure, and how to configuring the response if it is configurable.
+The evaluator shall examine the operational guidance to ensure that it describes the process for 
+updating the platform firmware.
+
+The evaluator shall examine the operational guidance to ensure that it documents the observable indications of update success or failure, and that it describes how to access the platform firmware version indicators.		
 
 **Tests**
 
-The evaluators shall perform the following tests:
+The evaluator shall perform the following tests:
 
-* Test 1: The evaluator determines the current version of the platform firmware.
-After the update tests described in the following tests, the evaluator performs this activity again
-to verify that the version correctly corresponds to that of the updated firmware.
+* Test 1: The evaluator determines the current version of the platform firmware, and obtains or 
+produces a valid, authentic, and permissible update image of platform firmware. The evaluator 
+initiates an update using this image through the process described in the operational guidance.
+After the process is complete, the evaluator checks the current firmware version to ensure
+that the new firmware version matches that of the update.
 
-* Test 2: The evaluator obtains or produces a legitimate update image of the firmware using
-procedures described in the operational guidance and verifies that BIOS update is successfully
-loaded on the TOE. Perform a subset of other assurance activity tests to demonstrate that the
-update functions as expected.
+* Test 2: The evaluator performs the same test, this time using a valid update image that is signed
+with an incorrect key. The update must fail.
+
+* Test 3: The evaluator performs the same test, this time using an update image that is corrupted
+but is signed with the correct key. The update must fail.
 
 * Test 3: The evaluator obtains or produces an illegitimate firmware update image(s) for each of the
 following cases:
 
-a) unsigned image,
-
-b) signed with an incorrect key,
-
-c) signed with the correct key, but a corrupted firmware image,
-
-and attempts to install the update on the TOE. The evaluator verifies that the TOE rejects all the
-attempted firmware updates.
+* Test 4: The evaluator performs the same test, this time using a valid update image that is not signed. The update must fail.
 
 ## FPT_TUD_EXT.3 Secure Local Platform Firmware Update Mechanism
 
