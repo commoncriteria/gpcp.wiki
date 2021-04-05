@@ -293,8 +293,8 @@ For failure, see FPT_TUD_EXT.2.5.
 
 ### FPT_TUD_EXT.2.5
 
-The TOE shall take the following actions if a platform firmware update signature
-verification fails, or a platform firmware update fails for any other reason:
+The TOE shall take the following actions if a platform firmware integrity or authenticity 
+check fails, or a platform firmware update fails for any other reason:
 
 * Do not install the update, 
 * Notify an administrator/user by [selection: generating an audit event, [assignment: notification method]], and
@@ -369,16 +369,113 @@ following cases:
 
 * Test 4: The evaluator performs the same test, this time using a valid update image that is not signed. The update must fail.
 
-## FPT_TUD_EXT.3 Secure Local Platform Firmware Update Mechanism
+## FPT_TUD_EXT.3 Platform Firmware Unauthenticated Update Mechanism 
 
 ### FPT_TUD_EXT.3.1
+
+The TSF shall allow execution or use of platform firmware updates only if new platform firmware
+is integrity- and authenticity-checked using the mechanism described in FPT_ROT_EXT.2 prior to its
+execution or use, and
+
+[selection: the version number of the platform firmware update is more recent than 
+the version number of the current installed platform firmware, no other conditions]
+
+**Application Note**
+
+This update mechanism does not require an integrity or authenticity check prior to installation, but the newly installed platform firmware must have its integrity and authenticity verified prior to 
+being executed or used. In a nutshell, this update mechanism takes advantage of the existing FPT_ROT_EXT.2 requirement to avoid having to verify the integrity and authenticity of an update package.
+
+The ST author should select "the version number of the platform firmware update is more recent than 
+the version number of the current installed platform firmware" if the TSF supports rollback prevention.
+
+### FPT_TUD_EXT.3.2
+
+The TSF shall include an observable platform firmware version identifier that is accessible by the
+update mechanism and includes information that enables the update mechanism to determine the relative
+order of updates.
+
+### FPT_TUD_EXT.3.3
+
+The TSF shall provide an observable indication of the success or failure of the update operation.
+
+**Application Note**
+
+For success, this should at least include an indication of the version number of the newly installed firmware. Notification of failure could include generation of an audit event by a management subsystem, a beep code, an updated version number on a splash screen, or simple failure to continue functioning.
+
+### FPT_TUD_EXT.3.4
+
+The TOE shall take the following actions if a platform firmware update integrity or authentication check fails, or a platform firmware update fails for any other reason:
+
+* Notify Notify an administrator/user by [selection: generating an audit event, [assignment: notification method]], and
+
+[selection:
+
+* Halt
+* Stop all execution and shut down
+* Initiate a recovery process as specified in FPT_RVR_EXT.1
+
+]
+[selection:
+
+* automatically
+* in accordance with administrator-configurable policy
+* by express determination of an administrator/user
+
+].
+
+**Application Note**
+
+The platform firmware unauthenticated update mechanism installs platform firmware updates without
+first checking their integrity or authenticity. Instead, this mechanism either invokes a 
+special authentication/integrity check on the firmware *in situ* or relies on the
+firmware checks required by FPT_ROT_EXT.2 to ensure the integrity and authenticity of the update 
+image. In either case, the integrity and authenticity of the update must be verified before the 
+updated firmware is executed or used.
+
+**Evaluation Activities**
+
+**TSS**
+
+The evaluator shall ensure that the TSS includes a comprehensive description of how the 
+authentication of platform firmware updates is implemented by the TSF. The TSS should cover the 
+initialization process and the activities that are performed to ensure that the
+digital signature of the update image is verified before it is executed or used.
+
+The evaluator shall examine the TSF to ensure that it describes the platform firmware version identifier and explains its meaning and encoding.
+
+The evaluator shall also ensure that the TSS describes the actions taken by the TSF is 
+an update image fails authentication or integrity checks.
+
+**Guidance**
+
+The evaluator shall examine the operational guidance to ensure that it describes the process for 
+updating the platform firmware.
+
+The evaluator shall examine the operational guidance to ensure that it documents the observable indications of update success or failure, and that it describes how to access the platform firmware version indicators.
+
+**Tests**
+
+Test 1: The evaluator determines the current version of the platform firmware, and obtains or 
+produces a valid, authentic, and permissible update image of platform firmware. The evaluator 
+initiates an update using this image through the process described in the operational guidance.
+After the process is complete, the evaluator checks the current firmware version to ensure
+that the new firmware version matches that of the update.
+
+Test 2: The evaluator performs the same test, this time using a inauthentic update image. The update code must fail to execute.
+
+Test 3: The evaluator performs the same test, this time using an update image that is corrupted
+but is otherwise authentic. The update code must fail to execute.
+
+## FPT_TUD_EXT.4 Secure Local Platform Firmware Update Mechanism
+
+### FPT_TUD_EXT.4.1
 
 The TSF shall provide a secure local update mechanism [assignment:
 description of update mechanism(s)] that requires physical access to the
 TOE, by an authorized user, before permitting the platform firmware to be
 updated.
 
-### FPT_TUD_EXT.3.2
+### FPT_TUD_EXT.4.2
 
 The secure local update mechanism shall be used only to recover from a corruption
 of a platform firmware that cannot be repaired using the authenticated update
