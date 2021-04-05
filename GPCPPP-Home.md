@@ -221,8 +221,8 @@ testing of that requirement.
 
 The TSF shall [selection:
 * make no provision for platform firmware update,
-* implement an authenticated platform firmware update mechanism as described in FPT_TUD_EXT.2,
-* implement an unauthenticated platform firmware update mechanism as described in FPT_TUD_EXT.3
+* implement an platform firmware authenticated update mechanism as described in FPT_TUD_EXT.2,
+* implement an platform firmware delayed-authentication update mechanism as described in FPT_TUD_EXT.3
 * implement a secure local platform firmware update mechanism described in FPT_TUD_EXT.4
 ].
 
@@ -253,9 +253,9 @@ This requirement is met if the platform implements no means for updating platfor
 and the TSS describes a method for updating or replacing platform firmware that involves
 potentially destroying or damaging the TOE or some of its components.
 
-If the ST author selects "implement an authenticated platform firmware update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.2 is satisfied.
+If the ST author selects "implement platform firmware authenticated update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.2 is satisfied.
 
-If the ST author selects "implement a secure local platform update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.3 is satisfied.
+If the ST author selects "implement a platform firmware delayed-authentication update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.3 is satisfied.
 
 If the ST author selects "implement a secure local platform update mechanism..." then this requirement is satisfied if FPT_TUD_EXT.4 is satisfied.
 
@@ -369,7 +369,7 @@ following cases:
 
 * Test 4: The evaluator performs the same test, this time using a valid update image that is not signed. The update must fail.
 
-## FPT_TUD_EXT.3 Platform Firmware Unauthenticated Update Mechanism 
+## FPT_TUD_EXT.3 Platform Firmware Delayed-Authentication Update Mechanism 
 
 ### FPT_TUD_EXT.3.1
 
