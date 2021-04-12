@@ -1,27 +1,23 @@
 **Core Functionality**
-* FPT_ROT_EXT.1 Platform Integrity Root
-* FPT_ROT_EXT.2 Platform Integrity Extension
-* FPT_PPF_EXT.1 Protection of Platform Firmware and Critical Data
-* FPT_TUD_EXT.1 Trusted Update of Platform Firmware
-* FPT_TUD_EXT.2 Secure Platform Firmware Update Mechanism
-* FPT_TUD_EXT.3 Secure Local Platform Firmware Update Mechanism
-* (FPT_TUD_EXT.4 Unauthenticated Firmware Update)
-* FPT_RVR_EXT.1 Platform Firmware Recovery
+* X FPT_ROT_EXT.1 Platform Integrity Root
+* X FPT_ROT_EXT.2 Platform Integrity Extension
+* X FPT_PPF_EXT.1 Protection of Platform Firmware and Critical Data
+* X FPT_RVR_EXT.1 Platform Firmware Recovery
+* X FPT_TUD_EXT.1 Trusted Update of Platform Firmware
+* O FPT_TUD_EXT.2 Platform Firmware Authenticated Update Mechanism
+* O FPT_TUD_EXT.3 Platform Firmware Delayed-Authentication Update Mechanism
+* O FPT_TUD_EXT.4 Secure Local Platform Firmware Update Mechanism
 
 **Extended Core**
-* Query the platform firmware version
-* Initiate updates to TSF software.
-* Anti-rollback
-* Physical protections
+* O Physical protections
 
 **Tenant Services**
-* Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
-* Trusted execution environment for tenant software
-* FCS_ENT_EXT.1 Entropy for Tenant Software (Optional) 
-* AES support
-* Random
+* O Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
+* O Trusted execution environment for tenant software
+* O FCS_ENT_EXT.1 Entropy for Tenant Software (Optional) 
+* O AES support
 
-**Platform-provided cryptographic services (possibly through a DSC)**
+**Platform-provided cryptographic services (supported by DSC)**
 *   Asymmetric-Key Generation [FCS_CKM.1/AK]
 *   Symmetric-Key Generation [FCS_CKM.1/SK]
 *   Private-Key Cryptography (FCS_CKM.2)
@@ -276,19 +272,21 @@ successfully verified against the key store contents as specified in FCS_COP.1/S
 
 [selection: the version number of the platform firmware update is more recent than the version number of the current installed platform firmware, no other conditions].
 
+**Should Rollback prevention be mandatory?**
+
 **Application Note**
-The ST author should make the selection above if the TSF supports rollback prevention. That is, the TSF does not allow "update" to an older version of the platform firmware. In general, this should be permitted only through a secure local update mechanism at the express direction of an Administrator/User.
+The ST author should make the selection above if the TSF supports rollback prevention. That is, the TSF does not allow "update" to an older version of the platform firmware. In general, rollback should be permitted only through a secure local update mechanism at the express direction of an Administrator/User.
 
 ### FPT_TUD_EXT.2.3
 
-The TSF shall include an observable platform firmware version identifier that is accessible by the update mechanism and includes information that enables the update mechanism to determine the relative order of updates.
+The TSF shall include a platform firmware version identifier that is accessible by the update mechanism and includes information that enables the update mechanism to determine the relative order of updates.
 
 ### FPT_TUD_EXT.2.4
 
 The TSF shall provide an observable indication of the success or failure of the update operation.
 
 **Application Note**
-For success, this should be an indication of the version number of the newly installed firmware. 
+For success, this indication should include the version number of the newly installed firmware. 
 For failure, see FPT_TUD_EXT.2.5.
 
 ### FPT_TUD_EXT.2.5
@@ -470,26 +468,26 @@ but is otherwise authentic. The update code must fail to execute.
 
 ### FPT_TUD_EXT.4.1
 
-The TSF shall provide a secure local update mechanism [assignment:
-description of update mechanism(s)] that requires physical access to the
-TOE, by an authorized user, before permitting the platform firmware to be
-updated.
+The TSF shall provide a secure local update mechanism that requires an assertion of physical access to the TOE
+by an authorized user before installation of update.
 
 ### FPT_TUD_EXT.4.2
 
-The secure local update mechanism shall be used only to recover from a corruption
-of a platform firmware that cannot be repaired using the authenticated update
-mechanism described in FPT_TUD_EXT.2. (unless there is no authenticated update mechanism?? Do we really need this restriction?)
+The Administrator/User shall assert physical presence to the TSF through: [selection:
+
+* login from a console physically connected to the TOE
+* physical connection of a jumper or cable
+* [assignment: description of of assertion mechanism] ]
 
 **Application Note:**
 
-This requirement identifies TOE implementations that allow a secure local update mechanism that
-updates the platform firmware without using the authenticated update mechanism. The secure local update
-mechanism shall ensure the authenticity and integrity of the firmware update image by requiring a physical
-presence to the TOE. Examples of secure local updates mechanism include requiring entry of an
-administrator password or unlocking of a physical lock (e.g., a motherboard jumper) before permitting
-the firmware to be updated. The use of the local update mechanism is limited by the selection in
-FPT_TUD_EXT.3.2.
+This requirement pertains to platform firmware update mechanisms that do not use the 
+authentication-based update mechanism described in FPT_TUD_EXT.2 or the delayed-authentication described in FPT_TUD_EXT.3. The secure local update 
+mechanism ensures the authenticity and integrity of the firmware update image by requiring an Administrator/User to be physically present at the TOE. An assertion of physical presence can take the form, for example, of requiring entry of a password at a boot screen, unlocking of a physical lock (e.g., a motherboard jumper), or inserting a USB cable before permitting platform firmware to be updated. 
+
+Local update has no requirement that it support rollback prevention.
+
+
 
 **Evaluation Activities**
 
