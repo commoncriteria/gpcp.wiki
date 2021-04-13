@@ -10,6 +10,7 @@
 
 **Extended Core**
 * O Physical protections
+* O Supply Chain/Replacement Part Validation
 
 **Tenant Services**
 * O Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
