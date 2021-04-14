@@ -4,9 +4,9 @@
 * X FPT_PPF_EXT.1 Protection of Platform Firmware and Critical Data
 * X FPT_RVR_EXT.1 Platform Firmware Recovery
 * X FPT_TUD_EXT.1 Trusted Update of Platform Firmware
-* O FPT_TUD_EXT.2 Platform Firmware Authenticated Update Mechanism
-* O FPT_TUD_EXT.3 Platform Firmware Delayed-Authentication Update Mechanism
-* O FPT_TUD_EXT.4 Secure Local Platform Firmware Update Mechanism
+* X FPT_TUD_EXT.2 Platform Firmware Authenticated Update Mechanism
+* X FPT_TUD_EXT.3 Platform Firmware Delayed-Authentication Update Mechanism
+* X FPT_TUD_EXT.4 Secure Local Platform Firmware Update Mechanism
 
 **Extended Core**
 * O Physical protections
@@ -292,7 +292,7 @@ For failure, see FPT_TUD_EXT.2.5.
 
 ### FPT_TUD_EXT.2.5
 
-The TOE shall take the following actions if a platform firmware integrity or authenticity 
+The TOE shall take the following actions if a platform firmware integrity, authenticity, or rollback prevention 
 check fails, or a platform firmware update fails for any other reason:
 
 * Do not install the update, 
@@ -368,6 +368,9 @@ following cases:
 
 * Test 4: The evaluator performs the same test, this time using a valid update image that is not signed. The update must fail.
 
+* Test 5: If the TSF implements rollback protections, the evaluator performs the same test, this time using 				a valid, signed update image that is has an earlier version number than the currently installed						firmware. The update must fail.
+
+
 ## FPT_TUD_EXT.3 Platform Firmware Delayed-Authentication Update Mechanism 
 
 ### FPT_TUD_EXT.3.1
@@ -377,7 +380,7 @@ is integrity- and authenticity-checked using the mechanism described in FPT_ROT_
 execution or use, and
 
 [selection: the version number of the platform firmware update is more recent than 
-the version number of the current installed platform firmware, no other conditions]
+the version number of the previously installed platform firmware, no other conditions]
 
 **Application Note**
 
@@ -385,7 +388,7 @@ This update mechanism does not require an integrity or authenticity check prior 
 being executed or used. In a nutshell, this update mechanism takes advantage of the existing FPT_ROT_EXT.2 requirement to avoid having to verify the integrity and authenticity of an update package.
 
 The ST author should select "the version number of the platform firmware update is more recent than 
-the version number of the current installed platform firmware" if the TSF supports rollback prevention.
+the version number of the previously installed platform firmware" if the TSF supports rollback prevention.
 
 ### FPT_TUD_EXT.3.2
 
@@ -403,7 +406,7 @@ For success, this should at least include an indication of the version number of
 
 ### FPT_TUD_EXT.3.4
 
-The TOE shall take the following actions if a platform firmware update integrity or authentication check fails, or a platform firmware update fails for any other reason:
+The TOE shall take the following actions if a platform firmware update integrity, authentication, or rollback-prevention check fails, or a platform firmware update fails for any other reason:
 
 * Notify Notify an administrator/user by [selection: generating an audit event, [assignment: notification method]], and
 
@@ -426,10 +429,13 @@ The TOE shall take the following actions if a platform firmware update integrity
 
 The platform firmware unauthenticated update mechanism installs platform firmware updates without
 first checking their integrity or authenticity. Instead, this mechanism either invokes a 
-special authentication/integrity check on the firmware *in situ* or relies on the
+special authentication/integrity check on the firmware *in situ* after install or relies on the
 firmware checks required by FPT_ROT_EXT.2 to ensure the integrity and authenticity of the update 
 image. In either case, the integrity and authenticity of the update must be verified before the 
 updated firmware is executed or used.
+
+Likewise, if the TSF implement rollback prevention, this check must be made before the newly installed
+firmware is executed.
 
 **Evaluation Activities**
 
@@ -442,8 +448,8 @@ digital signature of the update image is verified before it is executed or used.
 
 The evaluator shall examine the TSF to ensure that it describes the platform firmware version identifier and explains its meaning and encoding.
 
-The evaluator shall also ensure that the TSS describes the actions taken by the TSF is 
-an update image fails authentication or integrity checks.
+The evaluator shall also ensure that the TSS describes the actions taken by the TSF if 
+an update image fails authentication, integrity, or rollback-prevention checks.
 
 **Guidance**
 
@@ -465,20 +471,26 @@ Test 2: The evaluator performs the same test, this time using a inauthentic upda
 Test 3: The evaluator performs the same test, this time using an update image that is corrupted
 but is otherwise authentic. The update code must fail to execute.
 
+Test 4: If the TSF implements rollback protections, the evaluator performs the same test, this time using 
+a valid, signed update image that is has an earlier version number than the currently installed
+firmware. The update code must fail to execute.
+
+
 ## FPT_TUD_EXT.4 Secure Local Platform Firmware Update Mechanism
 
 ### FPT_TUD_EXT.4.1
 
 The TSF shall provide a secure local update mechanism that requires an assertion of physical access to the TOE
-by an authorized user before installation of update.
+before installation of an update.
 
 ### FPT_TUD_EXT.4.2
 
 The Administrator/User shall assert physical presence to the TSF through: [selection:
 
-* login from a console physically connected to the TOE
+* login to the TOE from a physically connected console or terminal
 * physical connection of a jumper or cable
-* [assignment: description of of assertion mechanism] ]
+* connection to a debug port
+* [assignment: description of other mechanism for asserting physical presence] ]
 
 **Application Note:**
 
@@ -486,9 +498,24 @@ This requirement pertains to platform firmware update mechanisms that do not use
 authentication-based update mechanism described in FPT_TUD_EXT.2 or the delayed-authentication described in FPT_TUD_EXT.3. The secure local update 
 mechanism ensures the authenticity and integrity of the firmware update image by requiring an Administrator/User to be physically present at the TOE. An assertion of physical presence can take the form, for example, of requiring entry of a password at a boot screen, unlocking of a physical lock (e.g., a motherboard jumper), or inserting a USB cable before permitting platform firmware to be updated. 
 
-Local update has no requirement that it support rollback prevention.
+There is no requirement that the local update mechanism support rollback prevention.
 
+The local update mechanism must be a designed mechanism. If update can be accomplished only
+through the physical removal and replacement of a part, then there is no secure local
+update mechanism. If the only way to update TOE firmware is to remove a part, then there is no firmware 
+update mechanism and "make no provision for platform firmware update"
+should be selected in FPT_TUD_EXT.1.1.
 
+## FPT_TUD_EXT.4.3
+
+The TSF shall include a platform firmware version identifier that is accessible by the update mechanism or
+to the Administrator/User who asserts physical presence.
+
+**Application Note**
+
+For success, this indication should include the version number of the newly installed firmware. 
+Notification of failure could be through a beep code, an indication on a splash screen, or simple failure to 
+continue functioning.
 
 **Evaluation Activities**
 
@@ -500,8 +527,7 @@ secure local update functionality is implemented.
 **Guidance**
 
 The evaluator shall review the AGD guidance and shall ensure that the instructions for using the secure local
-update are clear and completely describe the actions required to complete a secure local firmware update, including how to verify
-the update was successful. 
+update are clear and completely describe the actions required to complete a secure local firmware update, including how to verify the update was successful. 
 
 **Tests**
 
@@ -509,7 +535,8 @@ The evaluators shall perform the following test:
 
 * Test 1: Get a broken TOE from the other test. Use this mechanism to recover. ????
 
-
+* Test 2: The evaluator next tries to update the platform firmware image without 
+first asserting physical presence. The update must fail or be not possible.
 
 ## FCS_ENT_EXT.1 Entropy for Tenant Software (Optional)
 
