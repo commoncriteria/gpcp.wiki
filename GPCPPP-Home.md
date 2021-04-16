@@ -9,14 +9,14 @@
 * X FPT_TUD_EXT.4 Secure Local Platform Firmware Update Mechanism
 
 **Extended Core**
-* O Physical protections
-* O Supply Chain/Replacement Part Validation
+* O Physical protections (FIPS 140-2 L2/3)
+* O Supply Chain/Replacement Part Validation (NIST SP 1800-34 (in progress))
 
 **Tenant Services**
-* O Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.)
-* O Trusted execution environment for tenant software
-* O FCS_ENT_EXT.1 Entropy for Tenant Software (Optional) 
-* O AES support
+* O Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.) (look at OS and App for these).
+* O Trusted execution environment for tenant software (this might be too broad for this PP).
+* O FCS_ENT_EXT.1 Entropy for Tenant Software (Optional) This should look like the one in Virt).
+* O AES support (maybe these are just covered by normal optional requirements. Yes, I think this goes away.)
 
 **Platform-provided cryptographic services (supported by DSC)**
 *   Asymmetric-Key Generation [FCS_CKM.1/AK]
