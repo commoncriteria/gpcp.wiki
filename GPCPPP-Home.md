@@ -10,7 +10,92 @@
 
 **Extended Core**
 * O Physical protections (FIPS 140-2 L2/3)
-* O Supply Chain/Replacement Part Validation (NIST SP 1800-34 (in progress))
+
+For some use cases, physical security assumed to be commensurate with the value of the information is provided by the operational environment.
+
+No specific physical security mechanisms are required in a Security Level 1 cryptographic module beyond the basic requirement for production-grade components. An example of a Security Level 1 cryptographic module is a personal computer (PC) encryption board.
+
+For some use cases, FIPS 140-2 L2 security is required (tamper detect).
+
+## FPT_PHP.1 Passive detection of physical attack
+
+### FPT_PHP.1.1 The TSF shall provide unambiguous detection of physical tampering that might compromise the TSF.
+
+### FPT_PHP.1.2 The TSF shall provide the capability to determine whether physical tampering with the TSF's devices or TSF's elements has occurred. 
+
+FPT_PHP.1 Passive detection of physical attack, provides for features that
+indicate when a TSF device or TSF element is subject to tampering.
+However, notification of tampering is not automatic; an authorised user must
+invoke a security administrative function or perform manual inspection to
+determining if tampering has occurred.
+
+FIPS 140-2 Security Level 2 improves upon the physical security mechanisms of a Security Level 1 cryptographic module by requiring features that show evidence of tampering, including tamper-evident coatings or seals that must be broken to attain physical access to the plaintext cryptographic keys and critical security parameters (CSPs) within the module, or pick-resistant locks on covers or doors to protect against unauthorized physical access.
+
+## FPT_PHP.2 Notification of physical attack
+
+### FPT_PHP.2.1 The TSF shall provide unambiguous detection of physical tampering that might compromise the TSF.
+
+### FPT_PHP.2.2 The TSF shall provide the capability to determine whether physical
+tampering with the TSF's devices or TSF's elements has occurred.
+
+### FPT_PHP.2.3 For [assignment: list of TSF devices/elements for which active detection is
+required], the TSF shall monitor the devices and elements and notify
+[assignment: a designated user or role] when physical tampering with the
+TSF's devices or TSF's elements has occurred.
+
+FPT_PHP.2 Notification of physical attack, provides for automatic
+notification of tampering for an identified subset of physical penetrations.
+
+For some use cases, FIPS 140-2 L3 security is required (tamper resistance).
+
+In addition to the tamper-evident physical security mechanisms required at Security Level 2, Security Level 3 attempts to prevent the intruder from gaining access to CSPs held within the cryptographic module. Physical security mechanisms required at Security Level 3 are intended to have a high probability of detecting and responding to attempts at physical access, use or modification of the cryptographic module. The physical security mechanisms may include the use of strong enclosures and tamper-detection/response circuitry that zeroes all plaintext CSPs when the removable covers/doors of the cryptographic module are opened.
+
+## FPT_PHP.3 Resistance to physical attack
+
+### FPT_PHP.3.1 The TSF shall resist [assignment: physical tampering scenarios] to the
+[assignment: list of TSF devices/elements] by responding automatically
+such that the SFRs are always enforced.
+
+FPT_PHP.3 Resistance to physical attack, provides for features that prevent
+or resist physical tampering with TSF devices and TSF elements.
+
+Level 4
+
+Security Level 4 provides the highest level of security. At this security level, the physical security mechanisms provide a complete envelope of protection around the cryptographic module with the intent of detecting and responding to all unauthorized attempts at physical access. Penetration of the cryptographic module enclosure from any direction has a very high probability of being detected, resulting in the immediate deletion of all plaintext CSPs.
+
+Security Level 4 cryptographic modules are useful for operation in physically unprotected environments. Security Level 4 also protects a cryptographic module against a security compromise due to environmental conditions or fluctuations outside of the module's normal operating ranges for voltage and temperature. Intentional excursions beyond the normal operating ranges may be used by an attacker to thwart a cryptographic module's defenses. A cryptographic module is required to either include special environmental protection features designed to detect fluctuations and delete CSPs, or to undergo rigorous environmental failure testing to provide a reasonable assurance that the module will not be affected by fluctuations outside of the normal operating range in a manner that can compromise the security of the module.
+
+* O Supply Chain/Replacement Part Validation (NIST SP 1800-34 "Validating the Integrity of Servers and Client Devices" (in progress))
+
+"The scope of the project is limited to manufacturing and OEM processes that protect against counterfeits, tampering, and insertion of unexpected software and hardware, and the corresponding customer processes that verify that client and server computing devices and components have not been tampered with or otherwise modified. Manufacturing processes that cannot be verified by the customer are explicitly out of scope."
+https://www.nccoe.nist.gov/sites/default/files/library/project-descriptions/tpm-sca-project-description-final.pdf
+
+## FPT_PHP_EXT.1 Hardware Component Integrity
+
+### FPT_PHP_EXT.1.1
+
+The integrity of all platform hardware components outside of the platform integrity root specified in FPT_ROT_EXT.1 shall be verified 
+prior to execution or use through [assignment: method for ensuring integrity of platform hardware components].
+
+### FPT_PHP_EXT.1.2
+
+The TOE shall take the following actions if an integrity check specified in FPT_PHP_EXT.1.1 fails:
+
+* Halt
+* Notify an administrator/user by [selection: generating an audit event, [assignment: other notification method]], and
+
+[selection:
+
+* Stop all execution and shut down
+* Continue execution without the integrity-compromised component
+
+] [selection:
+
+* automatically
+* in accordance with administrator-configurable policy
+* by express determination of an administrator/user
+
+].
 
 **Tenant Services**
 * O Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.) (look at OS and App for these).
@@ -42,6 +127,52 @@
 *   Cryptographic Self-Tests (FPT_TST.1)
 
 --
+
+## FCS_ENT_EXT.1 Entropy for Tenant Software
+
+### FCS_ENT_EXT.1.1
+
+The TSF shall provide one or more mechanisms to make entropy suitable for use in FCS_RBG_EXT.1
+available to tenant software.
+
+**Application Note**
+This requirement ensures that the TOE makes available sufficient entropy to any tenant
+that requires it. Every entropy source need not provide high-quality entropy, but tenant
+software must have a means of acquiring sufficient entropy.
+
+A hardware noise source is a component that produces data that cannot be explained
+by a deterministic rule, due to its physical nature. In other words, a hardware based
+noise source generates sequences of random numbers from a physical process that
+cannot be predicted. For example, a sampled ring oscillator consists of an odd number
+of inverter gates chained into a loop, with an electrical pulse traveling from 
+inverter to inverter around the loop. The inverters are not clocked, so the precise 
+time required for a complete circuit around the loop varies slightly as various
+physical effects modify the small delay time at each inverter on the line to the
+next inverter. This variance results in an approximate natural frequency that 
+contains drift and jitter over time. The output of the ring oscillator consists 
+of the oscillating binary value sampled at a constant rate from one of the 
+inverters – a rate that is significantly slower than the oscillator’s natural 
+frequency.
+
+***Evaluation Activities***
+
+***TSS***
+
+The evaluator shall verify that the TSS documents the entropy sources implemented by the TOE.
+It is not necessary to document all the platform features that can be used by tenant software to 
+contribute to entropy, rather only those features expressly provided as entropy sources. 
+
+***Guidance***
+
+The evaluator shall examine the AGD to ensure that it describes how to configure 
+entropy sources (if applicable) and how tenant software can access the sources.
+
+***Tests***
+
+The evaluator shall invoke the entropy source(s) from tenant software.
+The evaluator shall verify that the tenant acquires values from the 
+interface.
+
 
 ## FPT_ROT_EXT.1 Platform Integrity Root
 
