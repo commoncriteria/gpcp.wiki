@@ -9,68 +9,93 @@
 * X FPT_TUD_EXT.4 Secure Local Platform Firmware Update Mechanism
 
 **Extended Core**
-* O Physical protections (FIPS 140-2 L2/3)
+* O FPT_PHP.1 Passive detection of physical attack
+* O FPT_PHP.2 Notification of physical attack
+* O FPT_PHP.3 Resistance to physical attack
+* O FPT_PHP_EXT.1 Hardware Component Integrity Protection (Supply Chain/Replacement Part Validation (NIST SP 1800-34 "Validating the Integrity of Servers and Client Devices" (in progress))
+
+**Tenant Services**
+* O FCS_ENT_EXT.1 Entropy for Tenant Software
+* O FDP_TEE_EXT.1 Trusted execution environment for tenant software
+* O Anti-exploitation mitigations for tenant software (execution environment mitigations) (buffer overflow protections, etc.) (look at OS and App for these).
+
+**Platform-provided cryptographic services (supported by DSC)**
+* O Asymmetric-Key Generation [FCS_CKM.1/AK]
+* O Symmetric-Key Generation [FCS_CKM.1/SK]
+* O Private-Key Cryptography (FCS_CKM.2 - Key Establishment)
+* O Public-Key Cryptography (FCS_CKM.2 - Key Establishment)
+*   Symmetric-Key Cryptography (FCS_COP.1/SKC, [FTP_CCMP_EXT.1,FTP_GCMP_EXT.1])
+* O KEK Creation (FCS_CKM.1/KEK - KEK Generation)
+* O Random-Bit Generation (FCS_RBG_EXT.1, [FCS_ENT_EXT.1])
+* O RNG Seeding FCS_RBG_EXT.1, [FCS_RBG_EXT.2]
+* O Key Wrapping (FCS_COP.1/KeyEnc)
+* O Cryptographic Hashing (FCS_COP.1/Hash) **
+* O Cryptographic Keyed Hash (FCS_COP.1/HMAC)
+*   Password Hashing (PBKDF) [FCS_COP.1/PBKDF]
+*   Signature Generation (FCS_COP.1/SigGen)
+* O Signature Verification (FCS_COP.1/SigVer) **
+*   Factory Reset FDP_FRS_EXT.1, [FDP_FRS_EXT.2]
+*   Destroy Persistent Secrets (FCS_CKM.4)
+*   Set Root Encryption Key (mutable H/W) (FCS_STG_EXT.1)
+*   Store Persistent Secrets (FCS_STG_EXT.1-3)
+*   Wrap Transient Secrets (FCS_STG_EXT.1-3)
+*   Get Time Stamp (FPT_STM.1)
+*   Cryptographic Self-Tests (FPT_TST.1)
+
+Extras from DSC
+
+* o FCS_CKM_EXT.5 Cryptographic Key Derivation
+--
+
+### Physical Protections
 
 For some use cases, physical security assumed to be commensurate with the value of the information is provided by the operational environment.
 
-No specific physical security mechanisms are required in a Security Level 1 cryptographic module beyond the basic requirement for production-grade components. An example of a Security Level 1 cryptographic module is a personal computer (PC) encryption board.
-
-For some use cases, FIPS 140-2 L2 security is required (tamper detect).
-
-## FPT_PHP.1 Passive detection of physical attack
-
-### FPT_PHP.1.1 The TSF shall provide unambiguous detection of physical tampering that might compromise the TSF.
-
-### FPT_PHP.1.2 The TSF shall provide the capability to determine whether physical tampering with the TSF's devices or TSF's elements has occurred. 
-
 FPT_PHP.1 Passive detection of physical attack, provides for features that
 indicate when a TSF device or TSF element is subject to tampering.
-However, notification of tampering is not automatic; an authorised user must
+However, notification of tampering is not automatic; an authorized user must
 invoke a security administrative function or perform manual inspection to
 determining if tampering has occurred.
-
-FIPS 140-2 Security Level 2 improves upon the physical security mechanisms of a Security Level 1 cryptographic module by requiring features that show evidence of tampering, including tamper-evident coatings or seals that must be broken to attain physical access to the plaintext cryptographic keys and critical security parameters (CSPs) within the module, or pick-resistant locks on covers or doors to protect against unauthorized physical access.
-
-## FPT_PHP.2 Notification of physical attack
-
-### FPT_PHP.2.1 The TSF shall provide unambiguous detection of physical tampering that might compromise the TSF.
-
-### FPT_PHP.2.2 The TSF shall provide the capability to determine whether physical
-tampering with the TSF's devices or TSF's elements has occurred.
-
-### FPT_PHP.2.3 For [assignment: list of TSF devices/elements for which active detection is
-required], the TSF shall monitor the devices and elements and notify
-[assignment: a designated user or role] when physical tampering with the
-TSF's devices or TSF's elements has occurred.
 
 FPT_PHP.2 Notification of physical attack, provides for automatic
 notification of tampering for an identified subset of physical penetrations.
 
-For some use cases, FIPS 140-2 L3 security is required (tamper resistance).
-
-In addition to the tamper-evident physical security mechanisms required at Security Level 2, Security Level 3 attempts to prevent the intruder from gaining access to CSPs held within the cryptographic module. Physical security mechanisms required at Security Level 3 are intended to have a high probability of detecting and responding to attempts at physical access, use or modification of the cryptographic module. The physical security mechanisms may include the use of strong enclosures and tamper-detection/response circuitry that zeroes all plaintext CSPs when the removable covers/doors of the cryptographic module are opened.
-
-## FPT_PHP.3 Resistance to physical attack
-
-### FPT_PHP.3.1 The TSF shall resist [assignment: physical tampering scenarios] to the
-[assignment: list of TSF devices/elements] by responding automatically
-such that the SFRs are always enforced.
-
 FPT_PHP.3 Resistance to physical attack, provides for features that prevent
 or resist physical tampering with TSF devices and TSF elements.
 
-Level 4
 
-Security Level 4 provides the highest level of security. At this security level, the physical security mechanisms provide a complete envelope of protection around the cryptographic module with the intent of detecting and responding to all unauthorized attempts at physical access. Penetration of the cryptographic module enclosure from any direction has a very high probability of being detected, resulting in the immediate deletion of all plaintext CSPs.
+## FPT_PHP.1 Passive detection of physical attack (use case)
 
-Security Level 4 cryptographic modules are useful for operation in physically unprotected environments. Security Level 4 also protects a cryptographic module against a security compromise due to environmental conditions or fluctuations outside of the module's normal operating ranges for voltage and temperature. Intentional excursions beyond the normal operating ranges may be used by an attacker to thwart a cryptographic module's defenses. A cryptographic module is required to either include special environmental protection features designed to detect fluctuations and delete CSPs, or to undergo rigorous environmental failure testing to provide a reasonable assurance that the module will not be affected by fluctuations outside of the normal operating range in a manner that can compromise the security of the module.
+* FPT_PHP.1.1 The TSF shall provide unambiguous detection of physical tampering that might compromise the TSF.
 
-* O Supply Chain/Replacement Part Validation (NIST SP 1800-34 "Validating the Integrity of Servers and Client Devices" (in progress))
+* FPT_PHP.1.2 The TSF shall provide the capability to determine whether physical tampering with the TSF's devices or TSF's elements has occurred. 
+
+
+## FPT_PHP.2 Notification of physical attack (use case)
+
+* FPT_PHP.2.1 The TSF shall provide unambiguous detection of physical tampering that might compromise the TSF.
+
+* FPT_PHP.2.2 The TSF shall provide the capability to determine whether physical
+tampering with the TSF's devices or TSF's elements has occurred.
+
+* FPT_PHP.2.3 For [assignment: list of TSF devices/elements for which active detection is
+required], the TSF shall monitor the devices and elements and notify
+[assignment: a designated user or role] when physical tampering with the
+TSF's devices or TSF's elements has occurred.
+
+## FPT_PHP.3 Resistance to physical attack (use case)
+
+* FPT_PHP.3.1 The TSF shall resist [assignment: physical tampering scenarios] to the
+[assignment: list of TSF devices/elements] by responding automatically
+such that the SFRs are always enforced.
+
+
+### Hardware Component Integrity
 
 "The scope of the project is limited to manufacturing and OEM processes that protect against counterfeits, tampering, and insertion of unexpected software and hardware, and the corresponding customer processes that verify that client and server computing devices and components have not been tampered with or otherwise modified. Manufacturing processes that cannot be verified by the customer are explicitly out of scope."
 https://www.nccoe.nist.gov/sites/default/files/library/project-descriptions/tpm-sca-project-description-final.pdf
 
-## FPT_PHP_EXT.1 Hardware Component Integrity
+## FPT_PHP_EXT.1 Hardware Component Integrity (optional/use case?)
 
 ### FPT_PHP_EXT.1.1
 
@@ -97,40 +122,12 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 
 ].
 
-**Tenant Services**
-* O Anti-exploitation mitigations for tenant software (execution environment mitigations) (ASLR, buffer overflow protections, etc.) (look at OS and App for these).
-* O Trusted execution environment for tenant software (this might be too broad for this PP).
-* O FCS_ENT_EXT.1 Entropy for Tenant Software (Optional) This should look like the one in Virt).
-* O AES support (maybe these are just covered by normal optional requirements. Yes, I think this goes away.)
 
-**Platform-provided cryptographic services (supported by DSC)**
-*   Asymmetric-Key Generation [FCS_CKM.1/AK]
-*   Symmetric-Key Generation [FCS_CKM.1/SK]
-*   Private-Key Cryptography (FCS_CKM.2)
-*   Public-Key Cryptography (FCS_CKM.2)
-*   Symmetric-Key Cryptography (FCS_COP.1/SKC, [FTP_CCMP_EXT.1,FTP_GCMP_EXT.1])
-*   KEK Creation (FCS_CKM.1/KEK)
-*   Random-Bit Generation (FCS_RBG_EXT.1, [FCS_ENT_EXT.1])
-*   RNG Seeding FCS_RBG_EXT.1, [FCS_RBG_EXT.2]
-*   Key Wrapping (FCS_COP.1/KeyEnc)
-*   Cryptographic Hashing (FCS_COP.1/Hash) **
-*   Cryptographic Keyed Hash (FCS_COP.1/HMAC)
-*   Password Hashing (PBKDF) [FCS_COP.1/PBKDF]
-*   Signature Generation (FCS_COP.1/SigGen)
-*   Signature Verification (FCS_COP.1/SigVer) **
-*   Factory Reset FDP_FRS_EXT.1, [FDP_FRS_EXT.2]
-*   Destroy Persistent Secrets (FCS_CKM.4)
-*   Set Root Encryption Key (mutable H/W) (FCS_STG_EXT.1)
-*   Store Persistent Secrets (FCS_STG_EXT.1-3)
-*   Wrap Transient Secrets (FCS_STG_EXT.1-3)
-*   Get Time Stamp (FPT_STM.1)
-*   Cryptographic Self-Tests (FPT_TST.1)
-
---
+### Tenant Services
 
 ## FCS_ENT_EXT.1 Entropy for Tenant Software
 
-### FCS_ENT_EXT.1.1
+### FCS_ENT_EXT.1.1 (mandatory?)
 
 The TSF shall provide one or more mechanisms to make entropy suitable for use in FCS_RBG_EXT.1
 available to tenant software.
@@ -173,6 +170,16 @@ The evaluator shall invoke the entropy source(s) from tenant software.
 The evaluator shall verify that the tenant acquires values from the 
 interface.
 
+
+## FDP_TEE_EXT.1 Trusted execution environment for tenant software
+
+### FDP_TEE_EXT.1.1 (optional/use case?)
+
+The TSF shall implement a trusted execution environment that conforms to the following standard: [Advanced Trusted Environment: OMTP TR1 v1.1] and make this TEE available to tenant software.
+
+
+
+### Core Functionality
 
 ## FPT_ROT_EXT.1 Platform Integrity Root
 
