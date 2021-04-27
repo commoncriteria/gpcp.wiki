@@ -1,3 +1,31 @@
+
+**Relevant CSfC Requirements**
+
+* EUD with DAR 
+*    - Continuous physical control required
+* Classified EUD 
+*  - Rely on the environment for physical protection
+*  - Continuous physical control required
+*  - DAR required to store keys
+* Thin EUD
+*  - DAR required to store keys
+*  - Continuous physical control required
+
+* MA-EU-10  An EUD must be de-authorized from the network and submitted for Forensic Analysis if suspected of being compromised.
+* MA-EU-11 An EUD must be destroyed if it has been determined to be compromised through Forensic Analysis.
+* MA-EU-41 The EUD must perform a wipe of all protected data after 10 or less authentication failures. 
+* MA-EU-57 USB debugging capabilities must be disabled on the EUDs.
+* MA-CM-3 All solution components must be configured with a monitoring service that detects all
+				changes to configuration. All O Optional
+* MA-AU-9 Solution components must log all actions performed on the audit log (i.e., off-loading, deletion, etc.).		
+* MA-GD-7 Users must periodically inspect the physical attributes of EUDs for signs of tampering or
+				other unauthorized changes.		
+* MA-GD-30 All hardware components must be tracked through an AO-approved inventory
+				management process that identifies each component as part of a CSfC Solution. All T=O
+* MA-GD-31 Users must maintain continuous physical control of the EUD as defined by local policy.
+* MA-RP-11 Solution owners must report any evidence of malicious physical tampering with solution components.
+
+
 **Core Functionality**
 * X FPT_ROT_EXT.1 Platform Integrity Root
 * X FPT_ROT_EXT.2 Platform Integrity Extension
