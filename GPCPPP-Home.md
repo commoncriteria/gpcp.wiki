@@ -98,6 +98,15 @@ or resist physical tampering with TSF devices and TSF elements.
 
 * FPT_PHP.1.2 The TSF shall provide the capability to determine whether physical tampering with the TSF's devices or TSF's elements has occurred. 
 
+TSS
+The evaluator shall examine the TSS to ensure it describes the methods used by the TOE to detect physical tampering.
+Guidance
+There are no AGD evaluation activities for this component.
+KMD
+There are no KMD evaluation activities for this component.
+Tests
+??
+
 
 ## FPT_PHP.2 Notification of physical attack (use case)
 
@@ -111,11 +120,31 @@ required], the TSF shall monitor the devices and elements and notify
 [assignment: a designated user or role] when physical tampering with the
 TSF's devices or TSF's elements has occurred.
 
+TSS
+The evaluator shall examine the TSS to ensure it describes the methods used by the TOE to detect physical tampering and how the TOE will respond when physical tampering has been detected.
+Guidance
+There are no AGD evaluation activities for this component.
+KMD
+There are no KMD evaluation activities for this component.
+Tests
+??
+
+
+
 ## FPT_PHP.3 Resistance to physical attack (use case)
 
 * FPT_PHP.3.1 The TSF shall resist [assignment: physical tampering scenarios] to the
 [assignment: list of TSF devices/elements] by responding automatically
 such that the SFRs are always enforced.
+
+TSS
+The evaluator shall examine the TSS to ensure it describes the methods used by the TOE to detect physical tampering and how the TOE will respond/resist when physical tampering has been detected.
+Guidance
+There are no AGD evaluation activities for this component.
+KMD
+There are no KMD evaluation activities for this component.
+Tests
+??
 
 
 ### Hardware Component Integrity
@@ -149,6 +178,30 @@ The TOE shall take the following actions if an integrity check specified in FPT_
 * by express determination of an administrator/user
 
 ].
+
+TSS
+The evaluator shall verify that the TSS describes the means by which integrity of platform hardware is ensured. The TSF shall also describe how the TOE responds to failure of verification consistent with the selections in FPT_PHP_EXT.1.2.
+Guidance
+The evaluator shall examine the operational guidance to ensure that it describes the actions taken and notification methods used in case of failure to establish the integrity of platform hardware. If the actions are configurable, the guidance shall explain how they are configured.
+Tests
+?? Insert a hardware component that does not meet the integrity requirements as described in the TSS.
+
+
+## FDP_TEE_EXT.1 Trusted execution environment for tenant software
+
+### FDP_TEE_EXT.1.1 (optional/use case?)
+
+The TSF shall implement a trusted execution environment that conforms to the following standard: [Advanced Trusted Environment: OMTP TR1 v1.1] and make this TEE available to tenant software.
+
+TSS
+
+Guidance
+
+Tests
+
+
+
+
 
 
 ### Tenant Services
@@ -198,12 +251,6 @@ The evaluator shall invoke the entropy source(s) from tenant software.
 The evaluator shall verify that the tenant acquires values from the 
 interface.
 
-
-## FDP_TEE_EXT.1 Trusted execution environment for tenant software
-
-### FDP_TEE_EXT.1.1 (optional/use case?)
-
-The TSF shall implement a trusted execution environment that conforms to the following standard: [Advanced Trusted Environment: OMTP TR1 v1.1] and make this TEE available to tenant software.
 
 
 
