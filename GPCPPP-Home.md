@@ -30,8 +30,19 @@
 - Log requirements, dropping, preserving,
 - User roles, Admin
 - Admin login
-- Look at FDE for physical
-- TEE module probably would be a module
+- TEE requirement. A lame one that should be replaced by a module or something someday. 
+- Management functions?
+- Roles: Administrator and client software, and regular users? Are regular users any different than client software?
+  Maybe. But in their role as people, how are they different than administrators?
+- We have no user interface requirements? Should we have any? Probably too generic.
+- FIA_AFL_EXT.1 Authorization Failure Handling
+- FIA_UAU.2 User Authentication before Any Action
+- FIA_UAU.5 Multiple Authentication Mechanisms
+- FMT_MOF_EXT.1 Management of Security Functions Behavior
+- FMT_SMF.1 Specification of Management Functions
+- FMT_SMR.2 Restrictions on Security Roles
+-  
+
 
 **Core Functionality**
 * X FPT_ROT_EXT.1 Platform Integrity Root
