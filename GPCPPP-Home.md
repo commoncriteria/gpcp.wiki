@@ -25,6 +25,13 @@
 * MA-GD-31 Users must maintain continuous physical control of the EUD as defined by local policy.
 * MA-RP-11 Solution owners must report any evidence of malicious physical tampering with solution components.
 
+- Assured erase as a service to tenant.
+- Disabling debug interfaces
+- Log requirements, dropping, preserving,
+- User roles, Admin
+- Admin login
+- Look at FDE for physical
+- TEE module probably would be a module
 
 **Core Functionality**
 * X FPT_ROT_EXT.1 Platform Integrity Root
